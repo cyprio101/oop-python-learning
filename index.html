@@ -1,0 +1,2759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python OOP Mastery — From D to A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --bg2: #111827;
+    --bg3: #1a2235;
+    --card: #161d2e;
+    --border: rgba(99,179,237,0.15);
+    --border2: rgba(99,179,237,0.3);
+    --accent: #63b3ed;
+    --accent2: #76e4f7;
+    --accent3: #9f7aea;
+    --gold: #f6c90e;
+    --green: #68d391;
+    --red: #fc8181;
+    --orange: #f6ad55;
+    --text: #e2e8f0;
+    --text2: #a0aec0;
+    --text3: #718096;
+    --code-bg: #0d1117;
+    --code-border: #30363d;
+    --success: #48bb78;
+    --fail: #fc8181;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+
+  /* HEADER */
+  .site-header {
+    background: linear-gradient(135deg, #0a0e1a 0%, #111827 50%, #0a0e1a 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    gap: 1rem;
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  .logo-icon {
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, var(--accent), var(--accent3));
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .progress-bar-container {
+    flex: 1;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .progress-label {
+    font-size: 11px;
+    color: var(--text3);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .progress-track {
+    height: 5px;
+    background: var(--bg3);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+
+  .score-badge {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--gold);
+    background: rgba(246,201,14,0.1);
+    border: 1px solid rgba(246,201,14,0.25);
+    border-radius: 20px;
+    padding: 4px 12px;
+    white-space: nowrap;
+  }
+
+  /* MAIN LAYOUT */
+  .app-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem;
+    gap: 2rem;
+    min-height: calc(100vh - 64px);
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    position: sticky;
+    top: 80px;
+    height: fit-content;
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+  }
+
+  .sidebar-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 0.75rem;
+    padding: 0 0.5rem;
+  }
+
+  .nav-list { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 0.875rem;
+    color: var(--text2);
+    transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+
+  .nav-item:hover { background: var(--bg3); color: var(--text); }
+
+  .nav-item.active {
+    background: rgba(99,179,237,0.12);
+    color: var(--accent);
+    border-color: var(--border);
+  }
+
+  .nav-item.completed { color: var(--green); }
+  .nav-item.completed .nav-dot { background: var(--green); }
+
+  .nav-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--text3);
+    flex-shrink: 0;
+    transition: background 0.3s;
+  }
+
+  .nav-item.active .nav-dot { background: var(--accent); }
+
+  .nav-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text3);
+    margin-left: auto;
+  }
+
+  /* MAIN CONTENT */
+  .main-content { min-width: 0; }
+
+  /* SECTION (slide) */
+  .section { display: none; }
+  .section.active { display: block; animation: fadeSlide 0.4s ease; }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* LESSON CARD */
+  .lesson-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+  }
+
+  .tag-lesson { background: rgba(99,179,237,0.15); color: var(--accent); }
+  .tag-quiz { background: rgba(159,122,234,0.15); color: var(--accent3); }
+  .tag-challenge { background: rgba(246,201,14,0.15); color: var(--gold); }
+  .tag-concept { background: rgba(104,211,145,0.15); color: var(--green); }
+
+  .section-heading {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.02em;
+  }
+
+  .section-heading span { color: var(--accent); }
+
+  .lead-text {
+    font-size: 1.05rem;
+    color: var(--text2);
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+  }
+
+  /* CODE BLOCKS */
+  .code-block {
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: var(--radius-sm);
+    padding: 1.25rem 1.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    line-height: 1.8;
+    overflow-x: auto;
+    margin: 1rem 0;
+    position: relative;
+  }
+
+  .code-label {
+    position: absolute;
+    top: 8px; right: 12px;
+    font-size: 0.65rem;
+    color: var(--text3);
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* Syntax highlighting */
+  .kw { color: #ff79c6; }        /* keywords */
+  .fn { color: #8be9fd; }        /* functions/methods */
+  .cls { color: #f1fa8c; }       /* class names */
+  .str { color: #f1fa8c; }       /* strings */
+  .num { color: #bd93f9; }       /* numbers */
+  .cm { color: #6272a4; font-style: italic; } /* comments */
+  .param { color: #ffb86c; }     /* parameters/self */
+  .op { color: #ff79c6; }        /* operators */
+  .builtin { color: #50fa7b; }   /* builtins */
+
+  /* CONCEPT CARDS GRID */
+  .concept-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin: 1.25rem 0;
+  }
+
+  .concept-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1.25rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .concept-card:hover {
+    border-color: var(--border2);
+    transform: translateY(-2px);
+  }
+
+  .concept-icon { font-size: 1.75rem; margin-bottom: 0.5rem; }
+  .concept-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text);
+    margin-bottom: 0.35rem;
+  }
+  .concept-desc { font-size: 0.825rem; color: var(--text2); line-height: 1.5; }
+
+  /* VISUAL DIAGRAM */
+  .diagram-container {
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: var(--radius-sm);
+    padding: 1.5rem;
+    margin: 1.25rem 0;
+    overflow-x: auto;
+  }
+
+  .diagram-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text3);
+    margin-bottom: 1rem;
+  }
+
+  /* QUIZ SECTION */
+  .quiz-wrapper {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .quiz-question {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .quiz-subtitle {
+    font-size: 0.875rem;
+    color: var(--text2);
+    margin-bottom: 1.25rem;
+  }
+
+  .options-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 1.25rem; }
+
+  .option-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.5;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--border2);
+    background: rgba(99,179,237,0.07);
+  }
+
+  .option-btn.selected { border-color: var(--accent); background: rgba(99,179,237,0.1); }
+  .option-btn.correct { border-color: var(--green); background: rgba(104,211,145,0.1); color: var(--green); }
+  .option-btn.wrong { border-color: var(--red); background: rgba(252,129,129,0.1); color: var(--red); }
+  .option-btn:disabled { cursor: default; }
+
+  .option-letter {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+
+  .option-btn.correct .option-letter { background: var(--green); border-color: var(--green); color: #0a1a10; }
+  .option-btn.wrong .option-letter { background: var(--red); border-color: var(--red); color: #1a0a0a; }
+
+  /* CODE QUIZ */
+  .code-input-area {
+    width: 100%;
+    min-height: 180px;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--text);
+    resize: vertical;
+    outline: none;
+    line-height: 1.7;
+    transition: border-color 0.2s;
+    tab-size: 4;
+  }
+
+  .code-input-area:focus { border-color: var(--accent); }
+  .code-input-area::placeholder { color: var(--text3); }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: var(--radius-sm);
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #0a1520;
+    font-weight: 600;
+  }
+
+  .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: var(--bg3);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-secondary:hover { border-color: var(--border2); background: rgba(99,179,237,0.07); }
+
+  .btn-success {
+    background: linear-gradient(135deg, var(--green), #9ae6b4);
+    color: #0a1a10;
+    font-weight: 600;
+  }
+
+  .btn:disabled { opacity: 0.5; cursor: default; transform: none; }
+
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 1rem; }
+
+  /* FEEDBACK BOX */
+  .feedback-box {
+    border-radius: var(--radius-sm);
+    padding: 1.25rem 1.5rem;
+    margin-top: 1rem;
+    display: none;
+    animation: fadeSlide 0.3s ease;
+    border-left: 3px solid;
+  }
+
+  .feedback-box.show { display: block; }
+  .feedback-box.correct-fb { background: rgba(104,211,145,0.08); border-color: var(--green); }
+  .feedback-box.wrong-fb { background: rgba(252,129,129,0.08); border-color: var(--red); }
+  .feedback-box.hint-fb { background: rgba(99,179,237,0.08); border-color: var(--accent); }
+
+  .feedback-heading {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .feedback-box.correct-fb .feedback-heading { color: var(--green); }
+  .feedback-box.wrong-fb .feedback-heading { color: var(--red); }
+  .feedback-box.hint-fb .feedback-heading { color: var(--accent); }
+
+  .feedback-text { font-size: 0.875rem; color: var(--text2); line-height: 1.6; }
+
+  /* MILESTONE / CELEBRATION */
+  .milestone-card {
+    background: linear-gradient(135deg, rgba(246,201,14,0.1), rgba(159,122,234,0.1));
+    border: 1px solid rgba(246,201,14,0.3);
+    border-radius: var(--radius);
+    padding: 2rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .milestone-emoji { font-size: 3rem; margin-bottom: 0.5rem; }
+  .milestone-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .milestone-text { color: var(--text2); font-size: 0.9rem; }
+
+  /* SCORE DISPLAY */
+  .score-display {
+    display: flex;
+    gap: 1rem;
+    margin: 1rem 0;
+    flex-wrap: wrap;
+  }
+
+  .score-card {
+    flex: 1;
+    min-width: 120px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 1rem;
+    text-align: center;
+  }
+
+  .score-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .score-lbl { font-size: 0.75rem; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* PILLAR BADGES */
+  .pillars { display: flex; flex-wrap: wrap; gap: 8px; margin: 1rem 0; }
+
+  .pillar-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    border: 1px solid;
+  }
+
+  /* INFO CALLOUT */
+  .callout {
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    display: flex;
+    gap: 12px;
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  .callout-info { background: rgba(99,179,237,0.08); border: 1px solid rgba(99,179,237,0.2); color: var(--text2); }
+  .callout-tip { background: rgba(104,211,145,0.08); border: 1px solid rgba(104,211,145,0.2); color: var(--text2); }
+  .callout-warn { background: rgba(246,173,85,0.08); border: 1px solid rgba(246,173,85,0.2); color: var(--text2); }
+
+  .callout-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+
+  /* TABLE */
+  .nice-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    margin: 1rem 0;
+  }
+
+  .nice-table th {
+    background: var(--bg3);
+    color: var(--text2);
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nice-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(99,179,237,0.07);
+    color: var(--text);
+  }
+
+  .nice-table tr:last-child td { border-bottom: none; }
+  .nice-table tr:hover td { background: rgba(99,179,237,0.03); }
+
+  /* QUIZ COUNTER */
+  .quiz-counter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+    font-size: 0.8rem;
+    color: var(--text3);
+  }
+
+  .attempts-indicator { display: flex; gap: 5px; }
+
+  .attempt-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--border);
+    transition: background 0.3s;
+  }
+
+  .attempt-dot.used { background: var(--red); }
+  .attempt-dot.success { background: var(--green); }
+
+  /* NAV BUTTONS */
+  .nav-btns {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  /* HINT REVEAL */
+  .hint-toggle {
+    background: none;
+    border: 1px dashed var(--border2);
+    color: var(--accent);
+    border-radius: var(--radius-sm);
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+    margin-top: 0.75rem;
+  }
+
+  .hint-toggle:hover { background: rgba(99,179,237,0.08); }
+
+  /* SPLASH */
+  .splash {
+    text-align: center;
+    padding: 3rem 2rem;
+  }
+
+  .splash-emoji { font-size: 4rem; margin-bottom: 1rem; }
+
+  .splash-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 0.75rem;
+  }
+
+  .splash-title .hl { color: var(--accent); }
+
+  .splash-subtitle {
+    font-size: 1.05rem;
+    color: var(--text2);
+    max-width: 540px;
+    margin: 0 auto 2rem;
+    line-height: 1.7;
+  }
+
+  .module-preview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.75rem;
+    margin: 2rem 0;
+    text-align: left;
+  }
+
+  .module-prev-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+    font-size: 0.825rem;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    transition: border-color 0.2s;
+  }
+
+  .module-prev-card:hover { border-color: var(--border2); }
+
+  .module-prev-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    background: rgba(99,179,237,0.1);
+    border-radius: 4px;
+    padding: 2px 6px;
+    flex-shrink: 0;
+  }
+
+  /* INLINE CODE */
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: 0.85em;
+    color: var(--accent2);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .app-layout {
+      grid-template-columns: 1fr;
+      padding: 1rem;
+      gap: 1rem;
+    }
+
+    .sidebar {
+      position: static;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-list { flex-direction: row; flex-wrap: wrap; }
+    .nav-item { font-size: 0.75rem; padding: 6px 10px; }
+
+    .splash-title { font-size: 1.75rem; }
+    .section-heading { font-size: 1.4rem; }
+    .header-inner { padding: 0 1rem; }
+    .progress-bar-container { display: none; }
+  }
+
+  /* FINAL EXAM styles */
+  .exam-question {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .exam-q-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text3);
+    margin-bottom: 0.5rem;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .grade-display {
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .grade-letter {
+    font-family: 'Syne', sans-serif;
+    font-size: 5rem;
+    font-weight: 800;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--gold), var(--orange));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .grade-pct {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-top: 0.5rem;
+  }
+
+  /* Confetti */
+  .confetti-piece {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    animation: confettiFall 3s linear forwards;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  @keyframes confettiFall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">Py</div>
+      OOP Mastery
+    </div>
+    <div class="progress-bar-container">
+      <div class="progress-label">
+        <span id="progressLabel">Module 0 / 8</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+    <div class="score-badge" id="scoreBadge">⭐ Score: 0</div>
+  </div>
+</header>
+
+<div class="app-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-title">Modules</div>
+    <ul class="nav-list" id="navList">
+      <li class="nav-item active" onclick="goTo(0)" id="nav0">
+        <div class="nav-dot"></div>
+        <span>Welcome</span>
+        <span class="nav-num">00</span>
+      </li>
+      <li class="nav-item" onclick="goTo(1)" id="nav1">
+        <div class="nav-dot"></div>
+        <span>Classes &amp; Objects</span>
+        <span class="nav-num">01</span>
+      </li>
+      <li class="nav-item" onclick="goTo(2)" id="nav2">
+        <div class="nav-dot"></div>
+        <span>Attributes &amp; Methods</span>
+        <span class="nav-num">02</span>
+      </li>
+      <li class="nav-item" onclick="goTo(3)" id="nav3">
+        <div class="nav-dot"></div>
+        <span>Constructors</span>
+        <span class="nav-num">03</span>
+      </li>
+      <li class="nav-item" onclick="goTo(4)" id="nav4">
+        <div class="nav-dot"></div>
+        <span>Inheritance</span>
+        <span class="nav-num">04</span>
+      </li>
+      <li class="nav-item" onclick="goTo(5)" id="nav5">
+        <div class="nav-dot"></div>
+        <span>Encapsulation</span>
+        <span class="nav-num">05</span>
+      </li>
+      <li class="nav-item" onclick="goTo(6)" id="nav6">
+        <div class="nav-dot"></div>
+        <span>Polymorphism</span>
+        <span class="nav-num">06</span>
+      </li>
+      <li class="nav-item" onclick="goTo(7)" id="nav7">
+        <div class="nav-dot"></div>
+        <span>Special Methods</span>
+        <span class="nav-num">07</span>
+      </li>
+      <li class="nav-item" onclick="goTo(8)" id="nav8">
+        <div class="nav-dot"></div>
+        <span>🎯 Final Exam</span>
+        <span class="nav-num">08</span>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <!-- =================== SECTION 0: WELCOME =================== -->
+    <div class="section active" id="section0">
+      <div class="lesson-card">
+        <div class="splash">
+          <div class="splash-emoji">🐍</div>
+          <h1 class="splash-title">Master Python <span class="hl">OOP</span><br>From Zero to Hero</h1>
+          <p class="splash-subtitle">
+            This interactive course takes you from <strong>zero OOP knowledge</strong> to confidently writing and explaining object-oriented Python — perfect for exams and presentations.
+          </p>
+
+          <div class="module-preview">
+            <div class="module-prev-card">
+              <span class="module-prev-num">01</span>
+              <div><strong>Classes &amp; Objects</strong> — The building blocks of OOP</div>
+            </div>
+            <div class="module-prev-card">
+              <span class="module-prev-num">02</span>
+              <div><strong>Attributes &amp; Methods</strong> — Data and behaviour</div>
+            </div>
+            <div class="module-prev-card">
+              <span class="module-prev-num">03</span>
+              <div><strong>Constructors</strong> — __init__ and self explained</div>
+            </div>
+            <div class="module-prev-card">
+              <span class="module-prev-num">04</span>
+              <div><strong>Inheritance</strong> — Reusing and extending code</div>
+            </div>
+            <div class="module-prev-card">
+              <span class="module-prev-num">05</span>
+              <div><strong>Encapsulation</strong> — Protecting data</div>
+            </div>
+            <div class="module-prev-card">
+              <span class="module-prev-num">06</span>
+              <div><strong>Polymorphism</strong> — One interface, many forms</div>
+            </div>
+            <div class="module-prev-card">
+              <span class="module-prev-num">07</span>
+              <div><strong>Special Methods</strong> — Dunder magic</div>
+            </div>
+            <div class="module-prev-card">
+              <span class="module-prev-num">08</span>
+              <div><strong>Final Exam</strong> — Simulate your real test</div>
+            </div>
+          </div>
+
+          <div class="callout callout-tip" style="text-align:left;">
+            <span class="callout-icon">💡</span>
+            <div>Each module teaches a concept, then quizzes you. If you get it wrong, you'll get extra explanations and hints. You can attempt each quiz up to 3 times before the answer is revealed. Your score tracks across all modules.</div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-btns">
+        <div></div>
+        <button class="btn btn-primary" onclick="goTo(1)">Start Learning →</button>
+      </div>
+    </div>
+
+    <!-- =================== SECTION 1: CLASSES & OBJECTS =================== -->
+    <div class="section" id="section1">
+      <div class="lesson-card">
+        <div class="section-tag tag-lesson">📖 Lesson 01</div>
+        <h2 class="section-heading">Classes &amp; <span>Objects</span></h2>
+        <p class="lead-text">
+          Everything in Python is an object. A <strong>class</strong> is like a blueprint or template; an <strong>object</strong> is a specific thing created from that blueprint.
+        </p>
+
+        <div class="concept-grid">
+          <div class="concept-card">
+            <div class="concept-icon">🏗️</div>
+            <div class="concept-title">Class = Blueprint</div>
+            <div class="concept-desc">Defines what data and behaviour objects of that type will have. Think: an architectural plan for a house.</div>
+          </div>
+          <div class="concept-card">
+            <div class="concept-icon">🏠</div>
+            <div class="concept-title">Object = Instance</div>
+            <div class="concept-desc">A concrete thing created from a class. You can create many objects from one class, just like many houses from one plan.</div>
+          </div>
+          <div class="concept-card">
+            <div class="concept-icon">🔑</div>
+            <div class="concept-title">Keyword: <code>class</code></div>
+            <div class="concept-desc">Use the <code>class</code> keyword to define a class in Python. By convention, class names use PascalCase.</div>
+          </div>
+        </div>
+
+        <div class="callout callout-info">
+          <span class="callout-icon">🌍</span>
+          <div><strong>Real-world analogy:</strong> A <em>Dog</em> class is the concept of a dog — it has a breed and can bark. <em>Rex</em> and <em>Buddy</em> are specific dog objects (instances) created from that class. Each has its own name and breed.</div>
+        </div>
+
+        <h3 style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--text);margin:1.25rem 0 0.5rem;">Defining and Using a Class</h3>
+
+        <div class="code-block">
+          <div class="code-label">Python</div>
+<span class="cm"># Define the class (the blueprint)</span>
+<span class="kw">class</span> <span class="cls">Dog</span>:
+    <span class="kw">pass</span>  <span class="cm"># 'pass' means empty body for now</span>
+
+<span class="cm"># Create objects (instances) from the class</span>
+<span class="param">rex</span> <span class="op">=</span> <span class="cls">Dog</span>()
+<span class="param">buddy</span> <span class="op">=</span> <span class="cls">Dog</span>()
+
+<span class="builtin">print</span>(<span class="builtin">type</span>(<span class="param">rex</span>))   <span class="cm"># &lt;class '__main__.Dog'&gt;</span>
+<span class="builtin">print</span>(<span class="param">rex</span> <span class="kw">is</span> <span class="param">buddy</span>)  <span class="cm"># False — they are different objects!</span>
+        </div>
+
+        <div class="diagram-container">
+          <div class="diagram-title">Class vs Object — Visual Map</div>
+          <svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:580px;">
+            <!-- Class Box -->
+            <rect x="20" y="30" width="180" height="140" rx="8" fill="#1a2235" stroke="#378ADD" stroke-width="1.5"/>
+            <rect x="20" y="30" width="180" height="36" rx="8" fill="#185FA5"/>
+            <rect x="20" y="54" width="180" height="12" fill="#185FA5"/>
+            <text x="110" y="54" text-anchor="middle" font-family="Syne, sans-serif" font-size="13" font-weight="700" fill="#B5D4F4">class Dog:</text>
+            <text x="34" y="90" font-family="JetBrains Mono, monospace" font-size="11" fill="#85B7EB">  attributes</text>
+            <text x="34" y="108" font-family="JetBrains Mono, monospace" font-size="11" fill="#85B7EB">  methods</text>
+            <text x="34" y="152" font-family="DM Sans, sans-serif" font-size="10" fill="#6272a4" font-style="italic">Blueprint / Template</text>
+
+            <!-- Arrow 1 -->
+            <line x1="210" y1="100" x2="260" y2="70" stroke="#63b3ed" stroke-width="1.5" stroke-dasharray="5,3"/>
+            <polygon points="260,70 250,65 255,75" fill="#63b3ed"/>
+
+            <!-- Arrow 2 -->
+            <line x1="210" y1="100" x2="260" y2="140" stroke="#63b3ed" stroke-width="1.5" stroke-dasharray="5,3"/>
+            <polygon points="260,140 250,135 255,145" fill="#63b3ed"/>
+
+            <text x="228" y="97" font-family="DM Sans, sans-serif" font-size="10" fill="#63b3ed">instantiate</text>
+
+            <!-- Object 1 -->
+            <rect x="265" y="20" width="140" height="90" rx="8" fill="#1a2235" stroke="#48bb78" stroke-width="1.5"/>
+            <rect x="265" y="20" width="140" height="28" rx="8" fill="#27503a"/>
+            <rect x="265" y="36" width="140" height="12" fill="#27503a"/>
+            <text x="335" y="39" text-anchor="middle" font-family="Syne, sans-serif" font-size="12" font-weight="700" fill="#9ae6b4">rex = Dog()</text>
+            <text x="279" y="66" font-family="JetBrains Mono, monospace" font-size="10" fill="#68d391">name = "Rex"</text>
+            <text x="279" y="82" font-family="JetBrains Mono, monospace" font-size="10" fill="#68d391">breed = "Lab"</text>
+            <text x="279" y="103" font-family="DM Sans, sans-serif" font-size="9" fill="#6272a4" font-style="italic">Object / Instance</text>
+
+            <!-- Object 2 -->
+            <rect x="265" y="120" width="140" height="90" rx="8" fill="#1a2235" stroke="#48bb78" stroke-width="1.5"/>
+            <rect x="265" y="120" width="140" height="28" rx="8" fill="#27503a"/>
+            <rect x="265" y="136" width="140" height="12" fill="#27503a"/>
+            <text x="335" y="139" text-anchor="middle" font-family="Syne, sans-serif" font-size="12" font-weight="700" fill="#9ae6b4">buddy = Dog()</text>
+            <text x="279" y="166" font-family="JetBrains Mono, monospace" font-size="10" fill="#68d391">name = "Buddy"</text>
+            <text x="279" y="182" font-family="JetBrains Mono, monospace" font-size="10" fill="#68d391">breed = "Poodle"</text>
+            <text x="279" y="203" font-family="DM Sans, sans-serif" font-size="9" fill="#6272a4" font-style="italic">Object / Instance</text>
+
+            <!-- Note -->
+            <text x="420" y="110" font-family="DM Sans, sans-serif" font-size="11" fill="#a0aec0">Many objects,</text>
+            <text x="420" y="125" font-family="DM Sans, sans-serif" font-size="11" fill="#a0aec0">one class!</text>
+          </svg>
+        </div>
+
+        <div class="callout callout-tip">
+          <span class="callout-icon">✅</span>
+          <div><strong>Key facts to remember:</strong><br>
+          • Use <code>class ClassName:</code> to define a class (PascalCase name)<br>
+          • Create an object with <code>obj = ClassName()</code><br>
+          • Each object is independent — changes to one don't affect another<br>
+          • <code>type(obj)</code> tells you what class the object belongs to</div>
+        </div>
+      </div>
+
+      <!-- QUIZ 1 -->
+      <div class="quiz-wrapper" id="quiz1">
+        <div class="section-tag tag-quiz">🧠 Quiz 01</div>
+        <div class="quiz-counter">
+          <span>Question 1 of 3</span>
+          <div class="attempts-indicator" id="q1a-attempts">
+            <div class="attempt-dot" id="q1a-d1"></div>
+            <div class="attempt-dot" id="q1a-d2"></div>
+            <div class="attempt-dot" id="q1a-d3"></div>
+          </div>
+        </div>
+        <div class="quiz-question">What is the correct way to define a class called <code>Car</code> in Python?</div>
+        <div class="options-list" id="q1a-opts">
+          <button class="option-btn" onclick="checkMCQ('q1a',this,false,'1a')"><span class="option-letter">A</span><span><code>define Car():</code></span></button>
+          <button class="option-btn" onclick="checkMCQ('q1a',this,false,'1a')"><span class="option-letter">B</span><span><code>Car = class():</code></span></button>
+          <button class="option-btn" onclick="checkMCQ('q1a',this,true,'1a')"><span class="option-letter">C</span><span><code>class Car:</code></span></button>
+          <button class="option-btn" onclick="checkMCQ('q1a',this,false,'1a')"><span class="option-letter">D</span><span><code>object Car:</code></span></button>
+        </div>
+        <div class="feedback-box" id="fb-q1a"></div>
+        <button class="hint-toggle" id="hint-q1a" onclick="showHint('q1a')" style="display:none;">💡 Show Hint</button>
+      </div>
+
+      <div class="quiz-wrapper" id="quiz1b" style="display:none;">
+        <div class="section-tag tag-quiz">🧠 Quiz 01</div>
+        <div class="quiz-counter">
+          <span>Question 2 of 3</span>
+          <div class="attempts-indicator" id="q1b-attempts">
+            <div class="attempt-dot" id="q1b-d1"></div>
+            <div class="attempt-dot" id="q1b-d2"></div>
+            <div class="attempt-dot" id="q1b-d3"></div>
+          </div>
+        </div>
+        <div class="quiz-question">If you have a class <code>Person</code>, how do you create an <em>object</em> (instance) called <code>alice</code>?</div>
+        <div class="options-list" id="q1b-opts">
+          <button class="option-btn" onclick="checkMCQ('q1b',this,false,'1b')"><span class="option-letter">A</span><span><code>alice = new Person()</code></span></button>
+          <button class="option-btn" onclick="checkMCQ('q1b',this,true,'1b')"><span class="option-letter">B</span><span><code>alice = Person()</code></span></button>
+          <button class="option-btn" onclick="checkMCQ('q1b',this,false,'1b')"><span class="option-letter">C</span><span><code>Person alice = create()</code></span></button>
+          <button class="option-btn" onclick="checkMCQ('q1b',this,false,'1b')"><span class="option-letter">D</span><span><code>alice.create(Person)</code></span></button>
+        </div>
+        <div class="feedback-box" id="fb-q1b"></div>
+        <button class="hint-toggle" id="hint-q1b" onclick="showHint('q1b')" style="display:none;">💡 Show Hint</button>
+      </div>
+
+      <div class="quiz-wrapper" id="quiz1c" style="display:none;">
+        <div class="section-tag tag-quiz">🧠 Quiz 01</div>
+        <div class="quiz-counter">
+          <span>Question 3 of 3</span>
+          <div class="attempts-indicator" id="q1c-attempts">
+            <div class="attempt-dot" id="q1c-d1"></div>
+            <div class="attempt-dot" id="q1c-d2"></div>
+            <div class="attempt-dot" id="q1c-d3"></div>
+          </div>
+        </div>
+        <div class="quiz-question">What is the <em>difference</em> between a class and an object?</div>
+        <div class="options-list" id="q1c-opts">
+          <button class="option-btn" onclick="checkMCQ('q1c',this,false,'1c')"><span class="option-letter">A</span><span>A class is a specific item; an object is a general template</span></button>
+          <button class="option-btn" onclick="checkMCQ('q1c',this,false,'1c')"><span class="option-letter">B</span><span>They are exactly the same thing in Python</span></button>
+          <button class="option-btn" onclick="checkMCQ('q1c',this,true,'1c')"><span class="option-letter">C</span><span>A class is a blueprint/template; an object is a specific instance created from that class</span></button>
+          <button class="option-btn" onclick="checkMCQ('q1c',this,false,'1c')"><span class="option-letter">D</span><span>A class stores data; an object stores code</span></button>
+        </div>
+        <div class="feedback-box" id="fb-q1c"></div>
+        <button class="hint-toggle" id="hint-q1c" onclick="showHint('q1c')" style="display:none;">💡 Show Hint</button>
+        <div id="q1-complete" style="display:none;">
+          <div class="milestone-card" style="margin-top:1rem;">
+            <div class="milestone-emoji">🎉</div>
+            <div class="milestone-title">Module 1 Complete!</div>
+            <div class="milestone-text">You understand Classes &amp; Objects. Move to the next module!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn btn-secondary" onclick="goTo(0)">← Welcome</button>
+        <button class="btn btn-primary" onclick="goTo(2)">Next: Attributes &amp; Methods →</button>
+      </div>
+    </div>
+
+    <!-- =================== SECTION 2: ATTRIBUTES & METHODS =================== -->
+    <div class="section" id="section2">
+      <div class="lesson-card">
+        <div class="section-tag tag-lesson">📖 Lesson 02</div>
+        <h2 class="section-heading">Attributes &amp; <span>Methods</span></h2>
+        <p class="lead-text">
+          Classes have two core components: <strong>attributes</strong> (data/variables that belong to the object) and <strong>methods</strong> (functions that belong to the object).
+        </p>
+
+        <div class="concept-grid">
+          <div class="concept-card">
+            <div class="concept-icon">📦</div>
+            <div class="concept-title">Attributes = Data</div>
+            <div class="concept-desc">Variables stored inside an object. For example, a Dog's name, breed, and age are attributes.</div>
+          </div>
+          <div class="concept-card">
+            <div class="concept-icon">⚙️</div>
+            <div class="concept-title">Methods = Behaviour</div>
+            <div class="concept-desc">Functions defined inside a class. They define what an object can do. E.g. a Dog can bark(), run(), sit().</div>
+          </div>
+          <div class="concept-card">
+            <div class="concept-icon">👆</div>
+            <div class="concept-title"><code>self</code> Parameter</div>
+            <div class="concept-desc">Every method receives <code>self</code> as its first argument — it refers to the specific object calling the method.</div>
+          </div>
+        </div>
+
+        <h3 style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--text);margin:1.25rem 0 0.5rem;">Class with Attributes &amp; Methods</h3>
+
+        <div class="code-block">
+          <div class="code-label">Python</div>
+<span class="kw">class</span> <span class="cls">Dog</span>:
+    <span class="cm"># Class attribute (shared by ALL Dog objects)</span>
+    <span class="param">species</span> <span class="op">=</span> <span class="str">"Canis lupus familiaris"</span>
+
+    <span class="cm"># Instance method — notice 'self' is always first!</span>
+    <span class="kw">def</span> <span class="fn">bark</span>(<span class="param">self</span>):
+        <span class="builtin">print</span>(<span class="str">"Woof!"</span>)
+
+    <span class="kw">def</span> <span class="fn">describe</span>(<span class="param">self</span>):
+        <span class="builtin">print</span>(<span class="str">f"I am a <span class="param">{self.species}</span>"</span>)
+
+<span class="cm"># Using the class</span>
+<span class="param">rex</span> <span class="op">=</span> <span class="cls">Dog</span>()
+<span class="param">rex</span>.<span class="fn">bark</span>()         <span class="cm"># Output: Woof!</span>
+<span class="param">rex</span>.<span class="fn">describe</span>()      <span class="cm"># Output: I am a Canis lupus familiaris</span>
+
+<span class="cm"># Adding instance attributes (unique to each object)</span>
+<span class="param">rex</span>.name <span class="op">=</span> <span class="str">"Rex"</span>
+<span class="param">rex</span>.age <span class="op">=</span> <span class="num">3</span>
+<span class="builtin">print</span>(<span class="param">rex</span>.name)     <span class="cm"># Rex</span>
+        </div>
+
+        <div class="callout callout-warn">
+          <span class="callout-icon">⚠️</span>
+          <div><strong>Important about <code>self</code>:</strong> When you call <code>rex.bark()</code>, Python automatically passes <code>rex</code> as the <code>self</code> argument. You never pass it manually when calling — only when defining the method. Forgetting <code>self</code> is a very common beginner mistake!</div>
+        </div>
+
+        <h3 style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--text);margin:1.25rem 0 0.5rem;">Class vs Instance Attributes</h3>
+
+        <table class="nice-table">
+          <thead><tr><th>Type</th><th>Where Defined</th><th>Shared?</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Class attribute</strong></td>
+              <td>Inside class, outside methods</td>
+              <td>Yes — all objects share it</td>
+              <td><code>species = "Dog"</code></td>
+            </tr>
+            <tr>
+              <td><strong>Instance attribute</strong></td>
+              <td>Assigned to <code>self</code> (usually in __init__)</td>
+              <td>No — each object has its own</td>
+              <td><code>self.name = "Rex"</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- QUIZ 2 -->
+      <div class="quiz-wrapper">
+        <div class="section-tag tag-quiz">🧠 Quiz 02</div>
+        <div class="quiz-counter">
+          <span>Question 1 of 3</span>
+          <div class="attempts-indicator" id="q2a-attempts">
+            <div class="attempt-dot" id="q2a-d1"></div>
+            <div class="attempt-dot" id="q2a-d2"></div>
+            <div class="attempt-dot" id="q2a-d3"></div>
+          </div>
+        </div>
+        <div class="quiz-question">What must be the FIRST parameter of every instance method in a class?</div>
+        <div class="options-list" id="q2a-opts">
+          <button class="option-btn" onclick="checkMCQ('q2a',this,false,'2a')"><span class="option-letter">A</span><span><code>this</code></span></button>
+          <button class="option-btn" onclick="checkMCQ('q2a',this,true,'2a')"><span class="option-letter">B</span><span><code>self</code></span></button>
+          <button class="option-btn" onclick="checkMCQ('q2a',this,false,'2a')"><span class="option-letter">C</span><span><code>cls</code></span></button>
+          <button class="option-btn" onclick="checkMCQ('q2a',this,false,'2a')"><span class="option-letter">D</span><span>No parameter is needed</span></button>
+        </div>
+        <div class="feedback-box" id="fb-q2a"></div>
+        <button class="hint-toggle" id="hint-q2a" onclick="showHint('q2a')" style="display:none;">💡 Show Hint</button>
+      </div>
+
+      <div class="quiz-wrapper" id="quiz2b" style="display:none;">
+        <div class="section-tag tag-quiz">🧠 Quiz 02</div>
+        <div class="quiz-counter">
+          <span>Question 2 of 3</span>
+          <div class="attempts-indicator" id="q2b-attempts">
+            <div class="attempt-dot" id="q2b-d1"></div>
+            <div class="attempt-dot" id="q2b-d2"></div>
+            <div class="attempt-dot" id="q2b-d3"></div>
+          </div>
+        </div>
+        <div class="quiz-question">Look at this code. What will <code>buddy.color</code> print?
+<div class="code-block" style="margin-top:0.75rem;">
+<span class="kw">class</span> <span class="cls">Car</span>:
+    <span class="param">color</span> <span class="op">=</span> <span class="str">"red"</span>  <span class="cm"># class attribute</span>
+
+<span class="param">buddy</span> <span class="op">=</span> <span class="cls">Car</span>()
+<span class="param">buddy</span>.color <span class="op">=</span> <span class="str">"blue"</span>  <span class="cm"># instance attribute</span>
+
+<span class="param">other</span> <span class="op">=</span> <span class="cls">Car</span>()
+<span class="builtin">print</span>(<span class="param">other</span>.color)  <span class="cm"># what prints here?</span>
+</div>
+        </div>
+        <div class="options-list" id="q2b-opts">
+          <button class="option-btn" onclick="checkMCQ('q2b',this,false,'2b')"><span class="option-letter">A</span><span><code>blue</code> — buddy changed it for everyone</span></button>
+          <button class="option-btn" onclick="checkMCQ('q2b',this,true,'2b')"><span class="option-letter">B</span><span><code>red</code> — buddy's change only affects buddy</span></button>
+          <button class="option-btn" onclick="checkMCQ('q2b',this,false,'2b')"><span class="option-letter">C</span><span>An error — can't mix class and instance attributes</span></button>
+          <button class="option-btn" onclick="checkMCQ('q2b',this,false,'2b')"><span class="option-letter">D</span><span><code>None</code></span></button>
+        </div>
+        <div class="feedback-box" id="fb-q2b"></div>
+        <button class="hint-toggle" id="hint-q2b" onclick="showHint('q2b')" style="display:none;">💡 Show Hint</button>
+      </div>
+
+      <div class="quiz-wrapper" id="quiz2c" style="display:none;">
+        <div class="section-tag tag-quiz">🧠 Quiz 02</div>
+        <div class="quiz-counter">
+          <span>Question 3 of 3</span>
+          <div class="attempts-indicator" id="q2c-attempts">
+            <div class="attempt-dot" id="q2c-d1"></div>
+            <div class="attempt-dot" id="q2c-d2"></div>
+            <div class="attempt-dot" id="q2c-d3"></div>
+          </div>
+        </div>
+        <div class="quiz-question">Which of the following correctly defines a method <code>greet</code> that prints "Hello!" inside a class?</div>
+        <div class="options-list" id="q2c-opts">
+          <button class="option-btn" onclick="checkMCQ('q2c',this,false,'2c')"><span class="option-letter">A</span><code>def greet(): print("Hello!")</code></button>
+          <button class="option-btn" onclick="checkMCQ('q2c',this,true,'2c')"><span class="option-letter">B</span><code>def greet(self): print("Hello!")</code></button>
+          <button class="option-btn" onclick="checkMCQ('q2c',this,false,'2c')"><span class="option-letter">C</span><code>function greet(self): print("Hello!")</code></button>
+          <button class="option-btn" onclick="checkMCQ('q2c',this,false,'2c')"><span class="option-letter">D</span><code>method greet(self): print("Hello!")</code></button>
+        </div>
+        <div class="feedback-box" id="fb-q2c"></div>
+        <button class="hint-toggle" id="hint-q2c" onclick="showHint('q2c')" style="display:none;">💡 Show Hint</button>
+        <div id="q2-complete" style="display:none;">
+          <div class="milestone-card" style="margin-top:1rem;">
+            <div class="milestone-emoji">🔥</div>
+            <div class="milestone-title">Module 2 Complete!</div>
+            <div class="milestone-text">You understand Attributes &amp; Methods. Keep it up!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn btn-secondary" onclick="goTo(1)">← Classes &amp; Objects</button>
+        <button class="btn btn-primary" onclick="goTo(3)">Next: Constructors →</button>
+      </div>
+    </div>
+
+    <!-- =================== SECTION 3: CONSTRUCTORS =================== -->
+    <div class="section" id="section3">
+      <div class="lesson-card">
+        <div class="section-tag tag-lesson">📖 Lesson 03</div>
+        <h2 class="section-heading">The <span>Constructor</span> — <code>__init__</code></h2>
+        <p class="lead-text">
+          The <strong>constructor</strong> is a special method called <code>__init__</code> that runs <em>automatically</em> every time you create a new object. It's where you set up the initial attributes of the object.
+        </p>
+
+        <div class="callout callout-info">
+          <span class="callout-icon">🔄</span>
+          <div><strong>When is __init__ called?</strong> The moment you write <code>Dog("Rex", 3)</code>, Python creates the object and immediately calls <code>__init__</code> with those arguments. You don't call it yourself!</div>
+        </div>
+
+        <div class="code-block">
+          <div class="code-label">Python</div>
+<span class="kw">class</span> <span class="cls">Dog</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="param">self</span>, name, breed, age):
+        <span class="cm"># These become instance attributes</span>
+        <span class="param">self</span>.name <span class="op">=</span> name       <span class="cm"># store name on the object</span>
+        <span class="param">self</span>.breed <span class="op">=</span> breed
+        <span class="param">self</span>.age <span class="op">=</span> age
+
+    <span class="kw">def</span> <span class="fn">bark</span>(<span class="param">self</span>):
+        <span class="builtin">print</span>(<span class="str">f"<span class="param">{self.name}</span> says: Woof!"</span>)
+
+    <span class="kw">def</span> <span class="fn">birthday</span>(<span class="param">self</span>):
+        <span class="param">self</span>.age <span class="op">+=</span> <span class="num">1</span>
+        <span class="builtin">print</span>(<span class="str">f"Happy birthday <span class="param">{self.name}</span>! Now <span class="param">{self.age}</span> years old."</span>)
+
+<span class="cm"># Create objects with initial values</span>
+<span class="param">rex</span> <span class="op">=</span> <span class="cls">Dog</span>(<span class="str">"Rex"</span>, <span class="str">"Labrador"</span>, <span class="num">3</span>)
+<span class="param">buddy</span> <span class="op">=</span> <span class="cls">Dog</span>(<span class="str">"Buddy"</span>, <span class="str">"Poodle"</span>, <span class="num">5</span>)
+
+<span class="param">rex</span>.<span class="fn">bark</span>()          <span class="cm"># Rex says: Woof!</span>
+<span class="param">buddy</span>.<span class="fn">birthday</span>()     <span class="cm"># Happy birthday Buddy! Now 6 years old.</span>
+<span class="builtin">print</span>(<span class="param">rex</span>.breed)      <span class="cm"># Labrador</span>
+        </div>
+
+        <h3 style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--text);margin:1.25rem 0 0.5rem;">Default Parameter Values</h3>
+
+        <div class="code-block">
+          <div class="code-label">Python</div>
+<span class="kw">class</span> <span class="cls">Student</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="param">self</span>, name, grade<span class="op">=</span><span class="str">"A"</span>):  <span class="cm"># grade has a default!</span>
+        <span class="param">self</span>.name <span class="op">=</span> name
+        <span class="param">self</span>.grade <span class="op">=</span> grade
+
+<span class="param">alice</span> <span class="op">=</span> <span class="cls">Student</span>(<span class="str">"Alice"</span>)        <span class="cm"># grade defaults to "A"</span>
+<span class="param">bob</span> <span class="op">=</span> <span class="cls">Student</span>(<span class="str">"Bob"</span>, <span class="str">"B+"</span>)      <span class="cm"># override default</span>
+
+<span class="builtin">print</span>(<span class="param">alice</span>.grade)  <span class="cm"># A</span>
+<span class="builtin">print</span>(<span class="param">bob</span>.grade)    <span class="cm"># B+</span>
+        </div>
+
+        <div class="callout callout-tip">
+          <span class="callout-icon">💡</span>
+          <div><strong>Memory trick:</strong> Think of <code>__init__</code> as the "birth certificate" of an object. When you create a new object, Python asks: "what information do I need to record at birth?" Those go in <code>__init__</code> as parameters assigned to <code>self</code>.</div>
+        </div>
+      </div>
+
+      <!-- QUIZ 3 -->
+      <div class="quiz-wrapper">
+        <div class="section-tag tag-quiz">🧠 Quiz 03</div>
+        <div class="quiz-counter">
+          <span>Question 1 of 3</span>
+          <div class="attempts-indicator" id="q3a-attempts">
+            <div class="attempt-dot" id="q3a-d1"></div>
+            <div class="attempt-dot" id="q3a-d2"></div>
+            <div class="attempt-dot" id="q3a-d3"></div>
+          </div>
+        </div>
+        <div class="quiz-question">What is the purpose of <code>__init__</code> in a Python class?</div>
+        <div class="options-list" id="q3a-opts">
+          <button class="option-btn" onclick="checkMCQ('q3a',this,false,'3a')"><span class="option-letter">A</span><span>It deletes an object when it's no longer needed</span></button>
+          <button class="option-btn" onclick="checkMCQ('q3a',this,false,'3a')"><span class="option-letter">B</span><span>It imports external libraries</span></button>
+          <button class="option-btn" onclick="checkMCQ('q3a',this,true,'3a')"><span class="option-letter">C</span><span>It is called automatically when a new object is created, to set up initial attributes</span></button>
+          <button class="option-btn" onclick="checkMCQ('q3a',this,false,'3a')"><span class="option-letter">D</span><span>It defines what the class is named</span></button>
+        </div>
+        <div class="feedback-box" id="fb-q3a"></div>
+        <button class="hint-toggle" id="hint-q3a" onclick="showHint('q3a')" style="display:none;">💡 Show Hint</button>
+      </div>
+
+      <div class="quiz-wrapper" id="quiz3b" style="display:none;">
+        <div class="section-tag tag-quiz">🧠 Quiz 03</div>
+        <div class="quiz-counter">
+          <span>Question 2 of 3</span>
+          <div class="attempts-indicator" id="q3b-attempts">
+            <div class="attempt-dot" id="q3b-d1"></div>
+            <div class="attempt-dot" id="q3b-d2"></div>
+            <div class="attempt-dot" id="q3b-d3"></div>
+          </div>
+        </div>
+        <div class="quiz-question">In this <code>__init__</code>, what does <code>self.age = age</code> do?
+<div class="code-block" style="margin-top:0.75rem;">
+<span class="kw">class</span> <span class="cls">Person</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="param">self</span>, name, age):
+        <span class="param">self</span>.name <span class="op">=</span> name
+        <span class="param">self</span>.age <span class="op">=</span> age  <span class="cm"># &lt;--- this line</span>
+</div>
+        </div>
+        <div class="options-list" id="q3b-opts">
+          <button class="option-btn" onclick="checkMCQ('q3b',this,true,'3b')"><span class="option-letter">A</span><span>It stores the value of the <code>age</code> parameter as an instance attribute on the object</span></button>
+          <button class="option-btn" onclick="checkMCQ('q3b',this,false,'3b')"><span class="option-letter">B</span><span>It creates a local variable that disappears after __init__ finishes</span></button>
+          <button class="option-btn" onclick="checkMCQ('q3b',this,false,'3b')"><span class="option-letter">C</span><span>It makes <code>age</code> a class attribute shared by all Person objects</span></button>
+          <button class="option-btn" onclick="checkMCQ('q3b',this,false,'3b')"><span class="option-letter">D</span><span>It restricts the age to only integers</span></button>
+        </div>
+        <div class="feedback-box" id="fb-q3b"></div>
+        <button class="hint-toggle" id="hint-q3b" onclick="showHint('q3b')" style="display:none;">💡 Show Hint</button>
+      </div>
+
+      <div class="quiz-wrapper" id="quiz3c" style="display:none;">
+        <div class="section-tag tag-quiz">🧠 Quiz 03 — Code Challenge</div>
+        <div class="quiz-counter"><span>Question 3 of 3 — Write the Code</span></div>
+        <div class="quiz-question">Complete the <code>__init__</code> method so that a <code>Book</code> object stores a <code>title</code> and <code>author</code>.</div>
+        <div class="quiz-subtitle">Write only the body of <code>__init__</code> — the two assignment lines.</div>
+        <textarea class="code-input-area" id="code-q3c" placeholder="# Write your code here
+# Example: self.title = title"></textarea>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="checkCode3c()">Check My Answer ✓</button>
+          <button class="hint-toggle" onclick="document.getElementById('hint3c-box').style.display='block'">💡 Show Hint</button>
+        </div>
+        <div class="feedback-box" id="fb-q3c"></div>
+        <div class="feedback-box hint-fb show" id="hint3c-box" style="display:none!important;">
+          <div class="feedback-heading">💡 Hint</div>
+          <div class="feedback-text">You need two lines:<br><code>self.title = title</code><br><code>self.author = author</code><br>This saves the passed values as instance attributes on the object.</div>
+        </div>
+        <div id="q3-complete" style="display:none;">
+          <div class="milestone-card" style="margin-top:1rem;">
+            <div class="milestone-emoji">⚡</div>
+            <div class="milestone-title">Module 3 Complete!</div>
+            <div class="milestone-text">You understand Constructors. You're building real momentum!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn btn-secondary" onclick="goTo(2)">← Attributes &amp; Methods</button>
+        <button class="btn btn-primary" onclick="goTo(4)">Next: Inheritance →</button>
+      </div>
+    </div>
+
+    <!-- =================== SECTION 4: INHERITANCE =================== -->
+    <div class="section" id="section4">
+      <div class="lesson-card">
+        <div class="section-tag tag-lesson">📖 Lesson 04</div>
+        <h2 class="section-heading">Inheritance — <span>Extending Classes</span></h2>
+        <p class="lead-text">
+          <strong>Inheritance</strong> lets a class <em>reuse</em> the code from another class. The child class gets all attributes and methods of the parent class, plus it can add or override them.
+        </p>
+
+        <div class="concept-grid">
+          <div class="concept-card">
+            <div class="concept-icon">👨</div>
+            <div class="concept-title">Parent (Base) Class</div>
+            <div class="concept-desc">The original class. Also called "superclass". Defines the common attributes and methods.</div>
+          </div>
+          <div class="concept-card">
+            <div class="concept-icon">👦</div>
+            <div class="concept-title">Child (Derived) Class</div>
+            <div class="concept-desc">Inherits from the parent. Gets everything the parent has, and can add more or override existing behaviour.</div>
+          </div>
+          <div class="concept-card">
+            <div class="concept-icon">🔁</div>
+            <div class="concept-title"><code>super()</code></div>
+            <div class="concept-desc">Calls the parent class's method. Used in <code>__init__</code> to run the parent's constructor first.</div>
+          </div>
+        </div>
+
+        <div class="code-block">
+          <div class="code-label">Python — Inheritance Example</div>
+<span class="cm"># Parent class</span>
+<span class="kw">class</span> <span class="cls">Animal</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="param">self</span>, name, age):
+        <span class="param">self</span>.name <span class="op">=</span> name
+        <span class="param">self</span>.age <span class="op">=</span> age
+
+    <span class="kw">def</span> <span class="fn">eat</span>(<span class="param">self</span>):
+        <span class="builtin">print</span>(<span class="str">f"<span class="param">{self.name}</span> is eating."</span>)
+
+    <span class="kw">def</span> <span class="fn">sleep</span>(<span class="param">self</span>):
+        <span class="builtin">print</span>(<span class="str">f"<span class="param">{self.name}</span> is sleeping."</span>)
+
+<span class="cm"># Child class — Dog INHERITS from Animal</span>
+<span class="kw">class</span> <span class="cls">Dog</span>(<span class="cls">Animal</span>):            <span class="cm"># &lt;-- Animal in parentheses = inherit!</span>
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="param">self</span>, name, age, breed):
+        <span class="builtin">super</span>().<span class="fn">__init__</span>(name, age)  <span class="cm"># call parent's __init__</span>
+        <span class="param">self</span>.breed <span class="op">=</span> breed          <span class="cm"># add extra attribute</span>
+
+    <span class="kw">def</span> <span class="fn">bark</span>(<span class="param">self</span>):              <span class="cm"># new method in child</span>
+        <span class="builtin">print</span>(<span class="str">f"<span class="param">{self.name}</span> says: Woof!"</span>)
+
+<span class="cm"># Dog has ALL Animal methods + its own!</span>
+<span class="param">rex</span> <span class="op">=</span> <span class="cls">Dog</span>(<span class="str">"Rex"</span>, <span class="num">3</span>, <span class="str">"Labrador"</span>)
+<span class="param">rex</span>.<span class="fn">eat</span>()    <span class="cm"># Inherited from Animal — Rex is eating.</span>
+<span class="param">rex</span>.<span class="fn">sleep</span>()  <span class="cm"># Inherited from Animal — Rex is sleeping.</span>
+<span class="param">rex</span>.<span class="fn">bark</span>()   <span class="cm"># Dog's own method — Rex says: Woof!</span>
+
+<span class="cm"># Check inheritance</span>
+<span class="builtin">print</span>(<span class="builtin">isinstance</span>(<span class="param">rex</span>, <span class="cls">Dog</span>))     <span class="cm"># True</span>
+<span class="builtin">print</span>(<span class="builtin">isinstance</span>(<span class="param">rex</span>, <span class="cls">Animal</span>))  <span class="cm"># True! Dog IS-A Animal</span>
+        </div>
+
+        <h3 style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--text);margin:1.25rem 0 0.5rem;">Method Overriding</h3>
+        <p style="color:var(--text2);font-size:0.9rem;margin-bottom:0.75rem;">A child class can <strong>override</strong> (replace) a parent's method by defining a method with the same name:</p>
+
+        <div class="code-block">
+          <div class="code-label">Python — Override</div>
+<span class="kw">class</span> <span class="cls">Cat</span>(<span class="cls">Animal</span>):
+    <span class="kw">def</span> <span class="fn">eat</span>(<span class="param">self</span>):  <span class="cm"># OVERRIDES Animal's eat method</span>
+        <span class="builtin">print</span>(<span class="str">f"<span class="param">{self.name}</span> eats delicately."</span>)
+
+<span class="param">whiskers</span> <span class="op">=</span> <span class="cls">Cat</span>(<span class="str">"Whiskers"</span>, <span class="num">2</span>)
+<span class="param">whiskers</span>.<span class="fn">eat</span>()   <span class="cm"># Whiskers eats delicately. (Cat's version!)</span>
+        </div>
+
+        <div class="diagram-container">
+          <div class="diagram-title">Inheritance Hierarchy</div>
+          <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:480px;">
+            <!-- Animal box -->
+            <rect x="150" y="10" width="200" height="60" rx="8" fill="#1e2a3a" stroke="#378ADD" stroke-width="1.5"/>
+            <text x="250" y="38" text-anchor="middle" font-family="Syne, sans-serif" font-size="14" font-weight="700" fill="#B5D4F4">Animal</text>
+            <text x="250" y="56" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#6272a4">name, age | eat() sleep()</text>
+            <!-- Arrow down left -->
+            <line x1="210" y1="70" x2="130" y2="130" stroke="#9f7aea" stroke-width="1.5"/>
+            <polygon points="130,130 122,120 140,124" fill="#9f7aea"/>
+            <!-- Arrow down right -->
+            <line x1="290" y1="70" x2="370" y2="130" stroke="#9f7aea" stroke-width="1.5"/>
+            <polygon points="370,130 360,124 378,120" fill="#9f7aea"/>
+            <!-- Arrow down center -->
+            <line x1="250" y1="70" x2="250" y2="130" stroke="#9f7aea" stroke-width="1.5"/>
+            <polygon points="250,130 243,120 257,120" fill="#9f7aea"/>
+
+            <text x="170" y="108" font-family="DM Sans, sans-serif" font-size="10" fill="#9f7aea">inherits</text>
+
+            <!-- Dog box -->
+            <rect x="20" y="130" width="140" height="75" rx="8" fill="#1e2a3a" stroke="#48bb78" stroke-width="1.5"/>
+            <text x="90" y="152" text-anchor="middle" font-family="Syne, sans-serif" font-size="13" font-weight="700" fill="#9ae6b4">Dog</text>
+            <text x="90" y="168" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#6272a4">+ breed</text>
+            <text x="90" y="182" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#6272a4">+ bark()</text>
+            <text x="90" y="196" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#6272a4" font-style="italic">inherits: eat() sleep()</text>
+
+            <!-- Cat box -->
+            <rect x="180" y="130" width="140" height="75" rx="8" fill="#1e2a3a" stroke="#48bb78" stroke-width="1.5"/>
+            <text x="250" y="152" text-anchor="middle" font-family="Syne, sans-serif" font-size="13" font-weight="700" fill="#9ae6b4">Cat</text>
+            <text x="250" y="168" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#6272a4">+ meow()</text>
+            <text x="250" y="182" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#f6ad55">↩ eat() override</text>
+            <text x="250" y="196" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#6272a4" font-style="italic">inherits: sleep()</text>
+
+            <!-- Bird box -->
+            <rect x="340" y="130" width="140" height="75" rx="8" fill="#1e2a3a" stroke="#48bb78" stroke-width="1.5"/>
+            <text x="410" y="152" text-anchor="middle" font-family="Syne, sans-serif" font-size="13" font-weight="700" fill="#9ae6b4">Bird</text>
+            <text x="410" y="168" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#6272a4">+ wingspan</text>
+            <text x="410" y="182" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#6272a4">+ fly()</text>
+            <text x="410" y="196" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#6272a4" font-style="italic">inherits: eat() sleep()</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- QUIZ 4 -->
+      <div class="quiz-wrapper">
+        <div class="section-tag tag-quiz">🧠 Quiz 04</div>
+        <div class="quiz-counter">
+          <span>Question 1 of 3</span>
+          <div class="attempts-indicator" id="q4a-attempts">
+            <div class="attempt-dot" id="q4a-d1"></div>
+            <div class="attempt-dot" id="q4a-d2"></div>
+            <div class="attempt-dot" id="q4a-d3"></div>
+          </div>
+        </div>
+        <div class="quiz-question">How do you make class <code>Dog</code> inherit from class <code>Animal</code>?</div>
+        <div class="options-list" id="q4a-opts">
+          <button class="option-btn" onclick="checkMCQ('q4a',this,false,'4a')"><span class="option-letter">A</span><code>class Dog extends Animal:</code></button>
+          <button class="option-btn" onclick="checkMCQ('q4a',this,true,'4a')"><span class="option-letter">B</span><code>class Dog(Animal):</code></button>
+          <button class="option-btn" onclick="checkMCQ('q4a',this,false,'4a')"><span class="option-letter">C</span><code>class Dog inherits Animal:</code></button>
+          <button class="option-btn" onclick="checkMCQ('q4a',this,false,'4a')"><span class="option-letter">D</span><code>Dog.inherit(Animal)</code></button>
+        </div>
+        <div class="feedback-box" id="fb-q4a"></div>
+        <button class="hint-toggle" id="hint-q4a" onclick="showHint('q4a')" style="display:none;">💡 Show Hint</button>
+      </div>
+
+      <div class="quiz-wrapper" id="quiz4b" style="display:none;">
+        <div class="section-tag tag-quiz">🧠 Quiz 04</div>
+        <div class="quiz-counter">
+          <span>Question 2 of 3</span>
+          <div class="attempts-indicator" id="q4b-attempts">
+            <div class="attempt-dot" id="q4b-d1"></div>
+            <div class="attempt-dot" id="q4b-d2"></div>
+            <div class="attempt-dot" id="q4b-d3"></div>
+          </div>
+        </div>
+        <div class="quiz-question">What does <code>super().__init__(name, age)</code> do inside a child class?</div>
+        <div class="options-list" id="q4b-opts">
+          <button class="option-btn" onclick="checkMCQ('q4b',this,false,'4b')"><span class="option-letter">A</span><span>It creates a new parent object</span></button>
+          <button class="option-btn" onclick="checkMCQ('q4b',this,true,'4b')"><span class="option-letter">B</span><span>It calls the parent class's <code>__init__</code> to set up the inherited attributes</span></button>
+          <button class="option-btn" onclick="checkMCQ('q4b',this,false,'4b')"><span class="option-letter">C</span><span>It overrides the parent's <code>__init__</code> so it never runs</span></button>
+          <button class="option-btn" onclick="checkMCQ('q4b',this,false,'4b')"><span class="option-letter">D</span><span>It imports the parent class</span></button>
+        </div>
+        <div class="feedback-box" id="fb-q4b"></div>
+        <button class="hint-toggle" id="hint-q4b" onclick="showHint('q4b')" style="display:none;">💡 Show Hint</button>
+      </div>
+
+      <div class="quiz-wrapper" id="quiz4c" style="display:none;">
+        <div class="section-tag tag-quiz">🧠 Quiz 04 — Code Challenge</div>
+        <div class="quiz-counter"><span>Question 3 of 3 — Write Code</span></div>
+        <div class="quiz-question">Write a class <code>Cat</code> that inherits from <code>Animal</code> and adds a method <code>meow()</code> that prints "Meow!"</div>
+        <textarea class="code-input-area" id="code-q4c" placeholder="class Cat(Animal):
+    def meow(self):
+        ..."></textarea>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="checkCode4c()">Check My Answer ✓</button>
+          <button class="hint-toggle" onclick="document.getElementById('hint4c-box').style.display='block'">💡 Show Hint</button>
+        </div>
+        <div class="feedback-box" id="fb-q4c"></div>
+        <div class="feedback-box hint-fb" id="hint4c-box" style="display:none;">
+          <div class="feedback-heading">💡 Hint</div>
+          <div class="feedback-text">Put Animal in parentheses after Cat. Then define meow with self as parameter and use print("Meow!") inside it.</div>
+        </div>
+        <div id="q4-complete" style="display:none;">
+          <div class="milestone-card" style="margin-top:1rem;">
+            <div class="milestone-emoji">🧬</div>
+            <div class="milestone-title">Module 4 Complete!</div>
+            <div class="milestone-text">You understand Inheritance. Halfway there!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn btn-secondary" onclick="goTo(3)">← Constructors</button>
+        <button class="btn btn-primary" onclick="goTo(5)">Next: Encapsulation →</button>
+      </div>
+    </div>
+
+    <!-- =================== SECTION 5: ENCAPSULATION =================== -->
+    <div class="section" id="section5">
+      <div class="lesson-card">
+        <div class="section-tag tag-lesson">📖 Lesson 05</div>
+        <h2 class="section-heading"><span>Encapsulation</span> — Protecting Data</h2>
+        <p class="lead-text">
+          <strong>Encapsulation</strong> means bundling data and the methods that operate on it inside a class, and controlling access using <em>access modifiers</em>. It's about protecting data from accidental misuse.
+        </p>
+
+        <div class="concept-grid">
+          <div class="concept-card">
+            <div class="concept-icon">🌍</div>
+            <div class="concept-title">Public (default)</div>
+            <div class="concept-desc"><code>self.name</code> — Accessible from anywhere. No underscore prefix. Anyone can read or change it.</div>
+          </div>
+          <div class="concept-card">
+            <div class="concept-icon">🔒</div>
+            <div class="concept-title">Protected <code>_</code></div>
+            <div class="concept-desc"><code>self._salary</code> — Convention: "don't touch this from outside the class." Not enforced, just a warning to other developers.</div>
+          </div>
+          <div class="concept-card">
+            <div class="concept-icon">🔐</div>
+            <div class="concept-title">Private <code>__</code></div>
+            <div class="concept-desc"><code>self.__password</code> — Python uses name mangling to make it harder to access directly. Use getters/setters.</div>
+          </div>
+        </div>
+
+        <div class="code-block">
+          <div class="code-label">Python — Encapsulation</div>
+<span class="kw">class</span> <span class="cls">BankAccount</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="param">self</span>, owner, balance):
+        <span class="param">self</span>.owner <span class="op">=</span> owner          <span class="cm"># public</span>
+        <span class="param">self</span>._account_type <span class="op">=</span> <span class="str">"savings"</span>  <span class="cm"># protected (convention)</span>
+        <span class="param">self</span>.__balance <span class="op">=</span> balance    <span class="cm"># private (name-mangled)</span>
+
+    <span class="cm"># Getter — controlled way to READ private attribute</span>
+    <span class="kw">def</span> <span class="fn">get_balance</span>(<span class="param">self</span>):
+        <span class="kw">return</span> <span class="param">self</span>.__balance
+
+    <span class="cm"># Setter — controlled way to CHANGE private attribute</span>
+    <span class="kw">def</span> <span class="fn">deposit</span>(<span class="param">self</span>, amount):
+        <span class="kw">if</span> amount <span class="op">&gt;</span> <span class="num">0</span>:
+            <span class="param">self</span>.__balance <span class="op">+=</span> amount
+            <span class="builtin">print</span>(<span class="str">f"Deposited ${amount}. New balance: ${self.__balance}"</span>)
+        <span class="kw">else</span>:
+            <span class="builtin">print</span>(<span class="str">"Invalid amount!"</span>)
+
+<span class="param">acc</span> <span class="op">=</span> <span class="cls">BankAccount</span>(<span class="str">"Alice"</span>, <span class="num">1000</span>)
+<span class="builtin">print</span>(<span class="param">acc</span>.owner)          <span class="cm"># Alice (public — fine)</span>
+<span class="builtin">print</span>(<span class="param">acc</span>.<span class="fn">get_balance</span>())  <span class="cm"># 1000 (via getter)</span>
+<span class="cm"># print(acc.__balance)  # AttributeError! Can't access directly</span>
+<span class="param">acc</span>.<span class="fn">deposit</span>(<span class="num">500</span>)          <span class="cm"># Deposited $500. New balance: $1500</span>
+<span class="param">acc</span>.<span class="fn">deposit</span>(<span class="op">-</span><span class="num">100</span>)         <span class="cm"># Invalid amount! (validation works)</span>
+        </div>
+
+        <div class="callout callout-info">
+          <span class="callout-icon">🎯</span>
+          <div><strong>Why encapsulation matters:</strong> Imagine if anyone could directly change your bank balance to any number. Encapsulation + validation prevents that. The deposit method ensures only valid amounts are added — that's the power of protecting data with controlled access.</div>
+        </div>
+
+        <h3 style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--text);margin:1.25rem 0 0.5rem;">Using <code>@property</code> Decorator (Pythonic way)</h3>
+        <div class="code-block">
+          <div class="code-label">Python</div>
+<span class="kw">class</span> <span class="cls">Temperature</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="param">self</span>, celsius):
+        <span class="param">self</span>.__celsius <span class="op">=</span> celsius
+
+    <span class="op">@</span><span class="builtin">property</span>
+    <span class="kw">def</span> <span class="fn">celsius</span>(<span class="param">self</span>):       <span class="cm"># getter</span>
+        <span class="kw">return</span> <span class="param">self</span>.__celsius
+
+    <span class="op">@</span>celsius.setter
+    <span class="kw">def</span> <span class="fn">celsius</span>(<span class="param">self</span>, value): <span class="cm"># setter with validation</span>
+        <span class="kw">if</span> value <span class="op">&lt;</span> <span class="op">-</span><span class="num">273.15</span>:
+            <span class="kw">raise</span> <span class="cls">ValueError</span>(<span class="str">"Temperature below absolute zero!"</span>)
+        <span class="param">self</span>.__celsius <span class="op">=</span> value
+
+<span class="param">t</span> <span class="op">=</span> <span class="cls">Temperature</span>(<span class="num">25</span>)
+<span class="builtin">print</span>(<span class="param">t</span>.celsius)     <span class="cm"># 25 — looks like attribute, is actually getter</span>
+<span class="param">t</span>.celsius <span class="op">=</span> <span class="num">30</span>        <span class="cm"># uses setter — valid</span>
+        </div>
+      </div>
+
+      <!-- QUIZ 5 -->
+      <div class="quiz-wrapper">
+        <div class="section-tag tag-quiz">🧠 Quiz 05</div>
+        <div class="quiz-counter">
+          <span>Question 1 of 3</span>
+          <div class="attempts-indicator" id="q5a-attempts">
+            <div class="attempt-dot" id="q5a-d1"></div>
+            <div class="attempt-dot" id="q5a-d2"></div>
+            <div class="attempt-dot" id="q5a-d3"></div>
+          </div>
+        </div>
+        <div class="quiz-question">What naming convention makes an attribute <em>private</em> in Python (using name mangling)?</div>
+        <div class="options-list" id="q5a-opts">
+          <button class="option-btn" onclick="checkMCQ('q5a',this,false,'5a')"><span class="option-letter">A</span>One leading underscore: <code>_name</code></button>
+          <button class="option-btn" onclick="checkMCQ('q5a',this,true,'5a')"><span class="option-letter">B</span>Two leading underscores: <code>__name</code></button>
+          <button class="option-btn" onclick="checkMCQ('q5a',this,false,'5a')"><span class="option-letter">C</span>Using the keyword <code>private</code>: <code>private name</code></button>
+          <button class="option-btn" onclick="checkMCQ('q5a',this,false,'5a')"><span class="option-letter">D</span>ALL_CAPS: <code>NAME</code></button>
+        </div>
+        <div class="feedback-box" id="fb-q5a"></div>
+        <button class="hint-toggle" id="hint-q5a" onclick="showHint('q5a')" style="display:none;">💡 Show Hint</button>
+      </div>
+
+      <div class="quiz-wrapper" id="quiz5b" style="display:none;">
+        <div class="section-tag tag-quiz">🧠 Quiz 05</div>
+        <div class="quiz-counter">
+          <span>Question 2 of 3</span>
+          <div class="attempts-indicator" id="q5b-attempts">
+            <div class="attempt-dot" id="q5b-d1"></div>
+            <div class="attempt-dot" id="q5b-d2"></div>
+            <div class="attempt-dot" id="q5b-d3"></div>
+          </div>
+        </div>
+        <div class="quiz-question">What is the main benefit of using getters and setters instead of direct attribute access?</div>
+        <div class="options-list" id="q5b-opts">
+          <button class="option-btn" onclick="checkMCQ('q5b',this,false,'5b')"><span class="option-letter">A</span>They make code run faster</button>
+          <button class="option-btn" onclick="checkMCQ('q5b',this,false,'5b')"><span class="option-letter">B</span>They are required in Python — you can't access attributes otherwise</button>
+          <button class="option-btn" onclick="checkMCQ('q5b',this,true,'5b')"><span class="option-letter">C</span>They allow validation and control over how data is read or modified</button>
+          <button class="option-btn" onclick="checkMCQ('q5b',this,false,'5b')"><span class="option-letter">D</span>They prevent attributes from being inherited</button>
+        </div>
+        <div class="feedback-box" id="fb-q5b"></div>
+        <button class="hint-toggle" id="hint-q5b" onclick="showHint('q5b')" style="display:none;">💡 Show Hint</button>
+      </div>
+
+      <div class="quiz-wrapper" id="quiz5c" style="display:none;">
+        <div class="section-tag tag-quiz">🧠 Quiz 05</div>
+        <div class="quiz-counter">
+          <span>Question 3 of 3</span>
+          <div class="attempts-indicator" id="q5c-attempts">
+            <div class="attempt-dot" id="q5c-d1"></div>
+            <div class="attempt-dot" id="q5c-d2"></div>
+            <div class="attempt-dot" id="q5c-d3"></div>
+          </div>
+        </div>
+        <div class="quiz-question">What happens if you try to access <code>obj.__secret</code> from outside the class (where <code>__secret</code> is a private attribute)?</div>
+        <div class="options-list" id="q5c-opts">
+          <button class="option-btn" onclick="checkMCQ('q5c',this,false,'5c')"><span class="option-letter">A</span>Python will display a warning but still return the value</button>
+          <button class="option-btn" onclick="checkMCQ('q5c',this,false,'5c')"><span class="option-letter">B</span>It returns <code>None</code></button>
+          <button class="option-btn" onclick="checkMCQ('q5c',this,true,'5c')"><span class="option-letter">C</span>An <code>AttributeError</code> is raised — it's name-mangled so it's not accessible as-is</button>
+          <button class="option-btn" onclick="checkMCQ('q5c',this,false,'5c')"><span class="option-letter">D</span>Python prompts the user for a password</button>
+        </div>
+        <div class="feedback-box" id="fb-q5c"></div>
+        <button class="hint-toggle" id="hint-q5c" onclick="showHint('q5c')" style="display:none;">💡 Show Hint</button>
+        <div id="q5-complete" style="display:none;">
+          <div class="milestone-card" style="margin-top:1rem;">
+            <div class="milestone-emoji">🔐</div>
+            <div class="milestone-title">Module 5 Complete!</div>
+            <div class="milestone-text">Encapsulation mastered! Your data is safe.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn btn-secondary" onclick="goTo(4)">← Inheritance</button>
+        <button class="btn btn-primary" onclick="goTo(6)">Next: Polymorphism →</button>
+      </div>
+    </div>
+
+    <!-- =================== SECTION 6: POLYMORPHISM =================== -->
+    <div class="section" id="section6">
+      <div class="lesson-card">
+        <div class="section-tag tag-lesson">📖 Lesson 06</div>
+        <h2 class="section-heading"><span>Polymorphism</span> — Many Forms</h2>
+        <p class="lead-text">
+          <strong>Polymorphism</strong> (from Greek: "many forms") means different classes can be treated the same way through a common interface — even if their underlying behaviour is different.
+        </p>
+
+        <div class="callout callout-info">
+          <span class="callout-icon">🎭</span>
+          <div><strong>Real-world analogy:</strong> When you press the "play" button on a music player, a radio, or a YouTube video — you do the same action (press play), but each device does something different. That's polymorphism: one interface, many implementations.</div>
+        </div>
+
+        <div class="code-block">
+          <div class="code-label">Python — Polymorphism</div>
+<span class="kw">class</span> <span class="cls">Animal</span>:
+    <span class="kw">def</span> <span class="fn">speak</span>(<span class="param">self</span>):
+        <span class="kw">raise</span> <span class="cls">NotImplementedError</span>(<span class="str">"Subclass must implement speak()"</span>)
+
+<span class="kw">class</span> <span class="cls">Dog</span>(<span class="cls">Animal</span>):
+    <span class="kw">def</span> <span class="fn">speak</span>(<span class="param">self</span>):
+        <span class="kw">return</span> <span class="str">"Woof!"</span>
+
+<span class="kw">class</span> <span class="cls">Cat</span>(<span class="cls">Animal</span>):
+    <span class="kw">def</span> <span class="fn">speak</span>(<span class="param">self</span>):
+        <span class="kw">return</span> <span class="str">"Meow!"</span>
+
+<span class="kw">class</span> <span class="cls">Duck</span>(<span class="cls">Animal</span>):
+    <span class="kw">def</span> <span class="fn">speak</span>(<span class="param">self</span>):
+        <span class="kw">return</span> <span class="str">"Quack!"</span>
+
+<span class="cm"># POLYMORPHISM: same function works on all animal types!</span>
+<span class="param">animals</span> <span class="op">=</span> [<span class="cls">Dog</span>(), <span class="cls">Cat</span>(), <span class="cls">Duck</span>()]
+
+<span class="kw">for</span> <span class="param">animal</span> <span class="kw">in</span> <span class="param">animals</span>:
+    <span class="builtin">print</span>(<span class="param">animal</span>.<span class="fn">speak</span>())  <span class="cm"># calls each class's OWN speak()</span>
+
+<span class="cm"># Output:</span>
+<span class="cm"># Woof!</span>
+<span class="cm"># Meow!</span>
+<span class="cm"># Quack!</span>
+        </div>
+
+        <h3 style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--text);margin:1.25rem 0 0.5rem;">Duck Typing — Pythonic Polymorphism</h3>
+        <p style="color:var(--text2);font-size:0.9rem;margin-bottom:0.75rem;">"If it walks like a duck and quacks like a duck, it's a duck." Python doesn't require strict inheritance for polymorphism — any object with the right method works:</p>
+
+        <div class="code-block">
+          <div class="code-label">Python — Duck Typing</div>
+<span class="kw">class</span> <span class="cls">Robot</span>:
+    <span class="kw">def</span> <span class="fn">speak</span>(<span class="param">self</span>):
+        <span class="kw">return</span> <span class="str">"Beep boop!"</span>  <span class="cm"># Robot is NOT an Animal subclass!</span>
+
+<span class="kw">def</span> <span class="fn">make_it_speak</span>(thing):
+    <span class="builtin">print</span>(thing.<span class="fn">speak</span>())  <span class="cm"># works on anything with a speak() method</span>
+
+<span class="fn">make_it_speak</span>(<span class="cls">Dog</span>())    <span class="cm"># Woof!</span>
+<span class="fn">make_it_speak</span>(<span class="cls">Robot</span>())  <span class="cm"># Beep boop! — no inheritance needed!</span>
+        </div>
+
+        <table class="nice-table">
+          <thead><tr><th>Type of Polymorphism</th><th>How It Works</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Method Overriding</strong></td><td>Child class redefines parent's method</td><td><code>Cat.speak()</code> overrides <code>Animal.speak()</code></td></tr>
+            <tr><td><strong>Duck Typing</strong></td><td>Any object with matching method works</td><td><code>Robot</code> has <code>speak()</code> — it works</td></tr>
+            <tr><td><strong>Built-in polymorphism</strong></td><td>Operators work on different types</td><td><code>+</code> adds numbers AND concatenates strings</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- QUIZ 6 -->
+      <div class="quiz-wrapper">
+        <div class="section-tag tag-quiz">🧠 Quiz 06</div>
+        <div class="quiz-counter">
+          <span>Question 1 of 3</span>
+          <div class="attempts-indicator" id="q6a-attempts">
+            <div class="attempt-dot" id="q6a-d1"></div>
+            <div class="attempt-dot" id="q6a-d2"></div>
+            <div class="attempt-dot" id="q6a-d3"></div>
+          </div>
+        </div>
+        <div class="quiz-question">What does polymorphism allow you to do?</div>
+        <div class="options-list" id="q6a-opts">
+          <button class="option-btn" onclick="checkMCQ('q6a',this,false,'6a')"><span class="option-letter">A</span>Run the same class multiple times simultaneously</button>
+          <button class="option-btn" onclick="checkMCQ('q6a',this,true,'6a')"><span class="option-letter">B</span>Use different objects through the same interface, where each responds to the same method call in its own way</button>
+          <button class="option-btn" onclick="checkMCQ('q6a',this,false,'6a')"><span class="option-letter">C</span>Make a class invisible to other parts of the program</button>
+          <button class="option-btn" onclick="checkMCQ('q6a',this,false,'6a')"><span class="option-letter">D</span>Create multiple constructors in one class</button>
+        </div>
+        <div class="feedback-box" id="fb-q6a"></div>
+        <button class="hint-toggle" id="hint-q6a" onclick="showHint('q6a')" style="display:none;">💡 Show Hint</button>
+      </div>
+
+      <div class="quiz-wrapper" id="quiz6b" style="display:none;">
+        <div class="section-tag tag-quiz">🧠 Quiz 06</div>
+        <div class="quiz-counter">
+          <span>Question 2 of 3</span>
+          <div class="attempts-indicator" id="q6b-attempts">
+            <div class="attempt-dot" id="q6b-d1"></div>
+            <div class="attempt-dot" id="q6b-d2"></div>
+            <div class="attempt-dot" id="q6b-d3"></div>
+          </div>
+        </div>
+        <div class="quiz-question">In the code below, what will <code>for animal in animals: print(animal.speak())</code> output?
+<div class="code-block" style="margin-top:0.75rem;">
+<span class="param">animals</span> <span class="op">=</span> [<span class="cls">Dog</span>(), <span class="cls">Cat</span>(), <span class="cls">Duck</span>()]
+</div>
+</div>
+        <div class="options-list" id="q6b-opts">
+          <button class="option-btn" onclick="checkMCQ('q6b',this,false,'6b')"><span class="option-letter">A</span>An error — you can't call the same method on different classes</button>
+          <button class="option-btn" onclick="checkMCQ('q6b',this,false,'6b')"><span class="option-letter">B</span>The output of Animal's speak() three times</button>
+          <button class="option-btn" onclick="checkMCQ('q6b',this,true,'6b')"><span class="option-letter">C</span>Woof! then Meow! then Quack! — each object uses its own speak()</button>
+          <button class="option-btn" onclick="checkMCQ('q6b',this,false,'6b')"><span class="option-letter">D</span>Woof! three times — only the first type matters</button>
+        </div>
+        <div class="feedback-box" id="fb-q6b"></div>
+        <button class="hint-toggle" id="hint-q6b" onclick="showHint('q6b')" style="display:none;">💡 Show Hint</button>
+      </div>
+
+      <div class="quiz-wrapper" id="quiz6c" style="display:none;">
+        <div class="section-tag tag-quiz">🧠 Quiz 06</div>
+        <div class="quiz-counter">
+          <span>Question 3 of 3</span>
+          <div class="attempts-indicator" id="q6c-attempts">
+            <div class="attempt-dot" id="q6c-d1"></div>
+            <div class="attempt-dot" id="q6c-d2"></div>
+            <div class="attempt-dot" id="q6c-d3"></div>
+          </div>
+        </div>
+        <div class="quiz-question">What is "duck typing" in Python?</div>
+        <div class="options-list" id="q6c-opts">
+          <button class="option-btn" onclick="checkMCQ('q6c',this,false,'6c')"><span class="option-letter">A</span>A type of inheritance only between duck-related classes</button>
+          <button class="option-btn" onclick="checkMCQ('q6c',this,false,'6c')"><span class="option-letter">B</span>A strict type system where all types must be declared</button>
+          <button class="option-btn" onclick="checkMCQ('q6c',this,true,'6c')"><span class="option-letter">C</span>If an object has the right method, it can be used regardless of its class — no explicit inheritance required</button>
+          <button class="option-btn" onclick="checkMCQ('q6c',this,false,'6c')"><span class="option-letter">D</span>A way of writing very short code with few characters</button>
+        </div>
+        <div class="feedback-box" id="fb-q6c"></div>
+        <button class="hint-toggle" id="hint-q6c" onclick="showHint('q6c')" style="display:none;">💡 Show Hint</button>
+        <div id="q6-complete" style="display:none;">
+          <div class="milestone-card" style="margin-top:1rem;">
+            <div class="milestone-emoji">🎭</div>
+            <div class="milestone-title">Module 6 Complete!</div>
+            <div class="milestone-text">Polymorphism unlocked. You're almost at the finish line!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn btn-secondary" onclick="goTo(5)">← Encapsulation</button>
+        <button class="btn btn-primary" onclick="goTo(7)">Next: Special Methods →</button>
+      </div>
+    </div>
+
+    <!-- =================== SECTION 7: SPECIAL METHODS =================== -->
+    <div class="section" id="section7">
+      <div class="lesson-card">
+        <div class="section-tag tag-lesson">📖 Lesson 07</div>
+        <h2 class="section-heading">Special <span>Dunder Methods</span></h2>
+        <p class="lead-text">
+          <strong>Dunder methods</strong> (double underscore methods like <code>__str__</code>, <code>__len__</code>) let you define how your objects behave with Python's built-in operations and functions.
+        </p>
+
+        <div class="code-block">
+          <div class="code-label">Python — Key Dunder Methods</div>
+<span class="kw">class</span> <span class="cls">Vector</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="param">self</span>, x, y):
+        <span class="param">self</span>.x <span class="op">=</span> x
+        <span class="param">self</span>.y <span class="op">=</span> y
+
+    <span class="kw">def</span> <span class="fn">__str__</span>(<span class="param">self</span>):
+        <span class="cm"># Called by print() and str()</span>
+        <span class="kw">return</span> <span class="str">f"Vector(<span class="param">{self.x}</span>, <span class="param">{self.y}</span>)"</span>
+
+    <span class="kw">def</span> <span class="fn">__repr__</span>(<span class="param">self</span>):
+        <span class="cm"># Developer-friendly representation</span>
+        <span class="kw">return</span> <span class="str">f"Vector(x=<span class="param">{self.x}</span>, y=<span class="param">{self.y}</span>)"</span>
+
+    <span class="kw">def</span> <span class="fn">__add__</span>(<span class="param">self</span>, other):
+        <span class="cm"># Defines behaviour of '+' operator</span>
+        <span class="kw">return</span> <span class="cls">Vector</span>(<span class="param">self</span>.x <span class="op">+</span> other.x, <span class="param">self</span>.y <span class="op">+</span> other.y)
+
+    <span class="kw">def</span> <span class="fn">__len__</span>(<span class="param">self</span>):
+        <span class="cm"># Defines behaviour of len()</span>
+        <span class="kw">import</span> math
+        <span class="kw">return</span> <span class="builtin">int</span>(math.<span class="fn">sqrt</span>(<span class="param">self</span>.x<span class="op">**</span><span class="num">2</span> <span class="op">+</span> <span class="param">self</span>.y<span class="op">**</span><span class="num">2</span>))
+
+    <span class="kw">def</span> <span class="fn">__eq__</span>(<span class="param">self</span>, other):
+        <span class="cm"># Defines behaviour of '==' operator</span>
+        <span class="kw">return</span> <span class="param">self</span>.x <span class="op">==</span> other.x <span class="kw">and</span> <span class="param">self</span>.y <span class="op">==</span> other.y
+
+<span class="param">v1</span> <span class="op">=</span> <span class="cls">Vector</span>(<span class="num">3</span>, <span class="num">4</span>)
+<span class="param">v2</span> <span class="op">=</span> <span class="cls">Vector</span>(<span class="num">1</span>, <span class="num">2</span>)
+
+<span class="builtin">print</span>(<span class="param">v1</span>)              <span class="cm"># Vector(3, 4)  — uses __str__</span>
+<span class="builtin">print</span>(<span class="param">v1</span> <span class="op">+</span> <span class="param">v2</span>)        <span class="cm"># Vector(4, 6)  — uses __add__</span>
+<span class="builtin">print</span>(<span class="builtin">len</span>(<span class="param">v1</span>))         <span class="cm"># 5             — uses __len__</span>
+<span class="builtin">print</span>(<span class="param">v1</span> <span class="op">==</span> <span class="param">v2</span>)        <span class="cm"># False         — uses __eq__</span>
+        </div>
+
+        <table class="nice-table">
+          <thead><tr><th>Dunder Method</th><th>Triggered By</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><code>__init__</code></td><td><code>Dog()</code></td><td>Constructor — initialize the object</td></tr>
+            <tr><td><code>__str__</code></td><td><code>print(obj)</code>, <code>str(obj)</code></td><td>Human-readable string representation</td></tr>
+            <tr><td><code>__repr__</code></td><td>REPL, debugging</td><td>Developer-friendly representation</td></tr>
+            <tr><td><code>__len__</code></td><td><code>len(obj)</code></td><td>Define length of object</td></tr>
+            <tr><td><code>__add__</code></td><td><code>obj1 + obj2</code></td><td>Define + operator behaviour</td></tr>
+            <tr><td><code>__eq__</code></td><td><code>obj1 == obj2</code></td><td>Define == operator behaviour</td></tr>
+            <tr><td><code>__del__</code></td><td>Object deleted</td><td>Destructor — cleanup when object is destroyed</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- QUIZ 7 -->
+      <div class="quiz-wrapper">
+        <div class="section-tag tag-quiz">🧠 Quiz 07</div>
+        <div class="quiz-counter">
+          <span>Question 1 of 3</span>
+          <div class="attempts-indicator" id="q7a-attempts">
+            <div class="attempt-dot" id="q7a-d1"></div>
+            <div class="attempt-dot" id="q7a-d2"></div>
+            <div class="attempt-dot" id="q7a-d3"></div>
+          </div>
+        </div>
+        <div class="quiz-question">Which dunder method is called when you use <code>print(obj)</code>?</div>
+        <div class="options-list" id="q7a-opts">
+          <button class="option-btn" onclick="checkMCQ('q7a',this,false,'7a')"><span class="option-letter">A</span><code>__print__</code></button>
+          <button class="option-btn" onclick="checkMCQ('q7a',this,false,'7a')"><span class="option-letter">B</span><code>__repr__</code></button>
+          <button class="option-btn" onclick="checkMCQ('q7a',this,true,'7a')"><span class="option-letter">C</span><code>__str__</code></button>
+          <button class="option-btn" onclick="checkMCQ('q7a',this,false,'7a')"><span class="option-letter">D</span><code>__display__</code></button>
+        </div>
+        <div class="feedback-box" id="fb-q7a"></div>
+        <button class="hint-toggle" id="hint-q7a" onclick="showHint('q7a')" style="display:none;">💡 Show Hint</button>
+      </div>
+
+      <div class="quiz-wrapper" id="quiz7b" style="display:none;">
+        <div class="section-tag tag-quiz">🧠 Quiz 07</div>
+        <div class="quiz-counter">
+          <span>Question 2 of 3</span>
+          <div class="attempts-indicator" id="q7b-attempts">
+            <div class="attempt-dot" id="q7b-d1"></div>
+            <div class="attempt-dot" id="q7b-d2"></div>
+            <div class="attempt-dot" id="q7b-d3"></div>
+          </div>
+        </div>
+        <div class="quiz-question">If class <code>Book</code> defines <code>__add__</code>, what does <code>book1 + book2</code> call?</div>
+        <div class="options-list" id="q7b-opts">
+          <button class="option-btn" onclick="checkMCQ('q7b',this,false,'7b')"><span class="option-letter">A</span>Python's built-in addition function — you can't override it</button>
+          <button class="option-btn" onclick="checkMCQ('q7b',this,true,'7b')"><span class="option-letter">B</span><code>book1.__add__(book2)</code> — your custom method</button>
+          <button class="option-btn" onclick="checkMCQ('q7b',this,false,'7b')"><span class="option-letter">C</span><code>book2.__add__(book1)</code> — always uses the second operand</button>
+          <button class="option-btn" onclick="checkMCQ('q7b',this,false,'7b')"><span class="option-letter">D</span>An error — you can only use + on numbers</button>
+        </div>
+        <div class="feedback-box" id="fb-q7b"></div>
+        <button class="hint-toggle" id="hint-q7b" onclick="showHint('q7b')" style="display:none;">💡 Show Hint</button>
+      </div>
+
+      <div class="quiz-wrapper" id="quiz7c" style="display:none;">
+        <div class="section-tag tag-quiz">🧠 Quiz 07 — Code Challenge</div>
+        <div class="quiz-counter"><span>Question 3 of 3 — Write Code</span></div>
+        <div class="quiz-question">Add a <code>__str__</code> method to this class that returns <code>"Student: Alice (Age: 20)"</code> when printed.</div>
+        <div class="code-block">
+<span class="kw">class</span> <span class="cls">Student</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="param">self</span>, name, age):
+        <span class="param">self</span>.name <span class="op">=</span> name
+        <span class="param">self</span>.age <span class="op">=</span> age
+    <span class="cm"># Write __str__ below</span>
+        </div>
+        <textarea class="code-input-area" id="code-q7c" placeholder="def __str__(self):
+    return ..."></textarea>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="checkCode7c()">Check My Answer ✓</button>
+          <button class="hint-toggle" onclick="document.getElementById('hint7c-box').style.display='block'">💡 Show Hint</button>
+        </div>
+        <div class="feedback-box" id="fb-q7c"></div>
+        <div class="feedback-box hint-fb" id="hint7c-box" style="display:none;">
+          <div class="feedback-heading">💡 Hint</div>
+          <div class="feedback-text">Use an f-string: <code>return f"Student: {self.name} (Age: {self.age})"</code></div>
+        </div>
+        <div id="q7-complete" style="display:none;">
+          <div class="milestone-card" style="margin-top:1rem;">
+            <div class="milestone-emoji">✨</div>
+            <div class="milestone-title">Module 7 Complete!</div>
+            <div class="milestone-text">You've completed all modules! Time for the Final Exam!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn btn-secondary" onclick="goTo(6)">← Polymorphism</button>
+        <button class="btn btn-primary" onclick="goTo(8)">🎯 Take the Final Exam →</button>
+      </div>
+    </div>
+
+    <!-- =================== SECTION 8: FINAL EXAM =================== -->
+    <div class="section" id="section8">
+      <div class="lesson-card">
+        <div class="section-tag tag-challenge">🎯 Final Exam</div>
+        <h2 class="section-heading">The <span>Final Exam</span></h2>
+        <p class="lead-text">
+          10 questions covering all modules. This simulates your actual end-of-semester exam. Includes conceptual questions AND code writing. Take your time!
+        </p>
+        <div class="score-display">
+          <div class="score-card">
+            <div class="score-num" id="exam-answered">0</div>
+            <div class="score-lbl">Answered</div>
+          </div>
+          <div class="score-card">
+            <div class="score-num" id="exam-correct-count">0</div>
+            <div class="score-lbl">Correct</div>
+          </div>
+          <div class="score-card">
+            <div class="score-num" id="exam-total">10</div>
+            <div class="score-lbl">Total</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXAM QUESTIONS -->
+      <div id="examQuestions">
+        <!-- Q1 -->
+        <div class="exam-question">
+          <div class="exam-q-label">Question 1 — Classes &amp; Objects</div>
+          <div class="quiz-question" style="margin-bottom:0.75rem;">Which of the following creates two INDEPENDENT objects from class <code>Circle</code>?</div>
+          <div class="options-list" id="eq1-opts">
+            <button class="option-btn" onclick="checkExam(1,this,false)"><span class="option-letter">A</span><code>c1 = c2 = Circle()</code> — same object</button>
+            <button class="option-btn" onclick="checkExam(1,this,true)"><span class="option-letter">B</span><code>c1 = Circle(); c2 = Circle()</code></button>
+            <button class="option-btn" onclick="checkExam(1,this,false)"><span class="option-letter">C</span><code>c1, c2 = Circle(2)</code></button>
+            <button class="option-btn" onclick="checkExam(1,this,false)"><span class="option-letter">D</span><code>Circle(c1, c2)</code></button>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="exam-question">
+          <div class="exam-q-label">Question 2 — Attributes &amp; Methods</div>
+          <div class="quiz-question" style="margin-bottom:0.75rem;">What is the output of this code?
+<div class="code-block" style="margin-top:0.5rem;">
+<span class="kw">class</span> <span class="cls">Counter</span>:
+    <span class="param">count</span> <span class="op">=</span> <span class="num">0</span>  <span class="cm"># class attribute</span>
+    <span class="kw">def</span> <span class="fn">increment</span>(<span class="param">self</span>):
+        <span class="cls">Counter</span>.count <span class="op">+=</span> <span class="num">1</span>
+
+<span class="param">a</span> <span class="op">=</span> <span class="cls">Counter</span>()
+<span class="param">b</span> <span class="op">=</span> <span class="cls">Counter</span>()
+<span class="param">a</span>.<span class="fn">increment</span>()
+<span class="param">b</span>.<span class="fn">increment</span>()
+<span class="builtin">print</span>(<span class="cls">Counter</span>.count)
+</div>
+          </div>
+          <div class="options-list" id="eq2-opts">
+            <button class="option-btn" onclick="checkExam(2,this,false)"><span class="option-letter">A</span>0</button>
+            <button class="option-btn" onclick="checkExam(2,this,false)"><span class="option-letter">B</span>1</button>
+            <button class="option-btn" onclick="checkExam(2,this,true)"><span class="option-letter">C</span>2</button>
+            <button class="option-btn" onclick="checkExam(2,this,false)"><span class="option-letter">D</span>Error</button>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="exam-question">
+          <div class="exam-q-label">Question 3 — Constructors</div>
+          <div class="quiz-question" style="margin-bottom:0.75rem;">What is wrong with this code?
+<div class="code-block" style="margin-top:0.5rem;">
+<span class="kw">class</span> <span class="cls">Person</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(name, age):
+        <span class="param">self</span>.name <span class="op">=</span> name
+        <span class="param">self</span>.age <span class="op">=</span> age
+</div>
+          </div>
+          <div class="options-list" id="eq3-opts">
+            <button class="option-btn" onclick="checkExam(3,this,false)"><span class="option-letter">A</span>The class name should be lowercase</button>
+            <button class="option-btn" onclick="checkExam(3,this,true)"><span class="option-letter">B</span><code>self</code> is missing as the first parameter of <code>__init__</code></button>
+            <button class="option-btn" onclick="checkExam(3,this,false)"><span class="option-letter">C</span>You can't use both name and age in __init__</button>
+            <button class="option-btn" onclick="checkExam(3,this,false)"><span class="option-letter">D</span>Nothing is wrong — code is valid</button>
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="exam-question">
+          <div class="exam-q-label">Question 4 — Inheritance</div>
+          <div class="quiz-question" style="margin-bottom:0.75rem;">If <code>class Manager(Employee):</code> and Manager doesn't define its own <code>__init__</code>, what happens when you create <code>Manager("Ali", 50000)</code>?</div>
+          <div class="options-list" id="eq4-opts">
+            <button class="option-btn" onclick="checkExam(4,this,false)"><span class="option-letter">A</span>An error — Manager must define its own __init__</button>
+            <button class="option-btn" onclick="checkExam(4,this,true)"><span class="option-letter">B</span>Python uses Employee's __init__ automatically</button>
+            <button class="option-btn" onclick="checkExam(4,this,false)"><span class="option-letter">C</span>A blank Manager object is created with no attributes</button>
+            <button class="option-btn" onclick="checkExam(4,this,false)"><span class="option-letter">D</span>super() must be called first</button>
+          </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="exam-question">
+          <div class="exam-q-label">Question 5 — Encapsulation</div>
+          <div class="quiz-question" style="margin-bottom:0.75rem;">An attribute named <code>_email</code> (single underscore) in a Python class is:</div>
+          <div class="options-list" id="eq5-opts">
+            <button class="option-btn" onclick="checkExam(5,this,false)"><span class="option-letter">A</span>Completely inaccessible from outside the class</button>
+            <button class="option-btn" onclick="checkExam(5,this,true)"><span class="option-letter">B</span>A convention meaning "treat as protected" — accessible but shouldn't be accessed directly</button>
+            <button class="option-btn" onclick="checkExam(5,this,false)"><span class="option-letter">C</span>A private attribute using name mangling</button>
+            <button class="option-btn" onclick="checkExam(5,this,false)"><span class="option-letter">D</span>A class attribute, not an instance attribute</button>
+          </div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="exam-question">
+          <div class="exam-q-label">Question 6 — Polymorphism</div>
+          <div class="quiz-question" style="margin-bottom:0.75rem;">Which OOP concept is demonstrated when calling <code>area()</code> on both a <code>Circle</code> and a <code>Rectangle</code> object, and each calculates area differently?</div>
+          <div class="options-list" id="eq6-opts">
+            <button class="option-btn" onclick="checkExam(6,this,false)"><span class="option-letter">A</span>Encapsulation</button>
+            <button class="option-btn" onclick="checkExam(6,this,false)"><span class="option-letter">B</span>Inheritance</button>
+            <button class="option-btn" onclick="checkExam(6,this,true)"><span class="option-letter">C</span>Polymorphism</button>
+            <button class="option-btn" onclick="checkExam(6,this,false)"><span class="option-letter">D</span>Abstraction</button>
+          </div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="exam-question">
+          <div class="exam-q-label">Question 7 — Special Methods</div>
+          <div class="quiz-question" style="margin-bottom:0.75rem;">What output does <code>print(v)</code> produce if <code>v = Vector(2, 3)</code> and <code>__str__</code> returns <code>f"({self.x}, {self.y})"</code>?</div>
+          <div class="options-list" id="eq7-opts">
+            <button class="option-btn" onclick="checkExam(7,this,false)"><span class="option-letter">A</span><code>&lt;Vector object at 0x...&gt;</code></button>
+            <button class="option-btn" onclick="checkExam(7,this,true)"><span class="option-letter">B</span><code>(2, 3)</code></button>
+            <button class="option-btn" onclick="checkExam(7,this,false)"><span class="option-letter">C</span><code>Vector(2, 3)</code></button>
+            <button class="option-btn" onclick="checkExam(7,this,false)"><span class="option-letter">D</span>An error</button>
+          </div>
+        </div>
+
+        <!-- Q8 — CODE WRITING -->
+        <div class="exam-question">
+          <div class="exam-q-label">Question 8 — Write Complete Code</div>
+          <div class="quiz-question" style="margin-bottom:0.75rem;">Write a complete <code>Rectangle</code> class with: <code>__init__(self, width, height)</code>, an <code>area()</code> method that returns width × height, and a <code>__str__</code> that returns <code>"Rectangle: 4x5"</code> (using actual values).</div>
+          <textarea class="code-input-area" id="exam-code-8" rows="10" placeholder="class Rectangle:
+    def __init__(self, width, height):
+        ...
+    
+    def area(self):
+        ...
+    
+    def __str__(self):
+        ..."></textarea>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="checkExamCode8()">Check ✓</button>
+          </div>
+          <div class="feedback-box" id="fb-exam8"></div>
+        </div>
+
+        <!-- Q9 — CODE WRITING -->
+        <div class="exam-question">
+          <div class="exam-q-label">Question 9 — Write Complete Code with Inheritance</div>
+          <div class="quiz-question" style="margin-bottom:0.75rem;">Write a <code>GoldMember</code> class that inherits from <code>Member</code> (which has <code>__init__(self, name)</code>). Add a <code>discount</code> attribute of <code>0.5</code> and a <code>get_price(self, price)</code> method that returns <code>price * (1 - self.discount)</code>.</div>
+          <textarea class="code-input-area" id="exam-code-9" rows="10" placeholder="class Member:
+    def __init__(self, name):
+        self.name = name
+
+class GoldMember(Member):
+    ..."></textarea>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="checkExamCode9()">Check ✓</button>
+          </div>
+          <div class="feedback-box" id="fb-exam9"></div>
+        </div>
+
+        <!-- Q10 -->
+        <div class="exam-question">
+          <div class="exam-q-label">Question 10 — Four Pillars of OOP</div>
+          <div class="quiz-question" style="margin-bottom:0.75rem;">Which of these is NOT one of the four pillars of Object-Oriented Programming?</div>
+          <div class="options-list" id="eq10-opts">
+            <button class="option-btn" onclick="checkExam(10,this,false)"><span class="option-letter">A</span>Encapsulation</button>
+            <button class="option-btn" onclick="checkExam(10,this,false)"><span class="option-letter">B</span>Inheritance</button>
+            <button class="option-btn" onclick="checkExam(10,this,true)"><span class="option-letter">C</span>Compilation</button>
+            <button class="option-btn" onclick="checkExam(10,this,false)"><span class="option-letter">D</span>Polymorphism</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBMIT -->
+      <div style="text-align:center;margin:2rem 0;">
+        <button class="btn btn-success" style="font-size:1.1rem;padding:14px 32px;" onclick="submitExam()">Submit Final Exam 🎓</button>
+      </div>
+
+      <!-- RESULTS -->
+      <div id="examResults" style="display:none;">
+        <div class="milestone-card">
+          <div class="grade-display">
+            <div class="grade-letter" id="gradeLetterDisplay">A</div>
+            <div class="grade-pct" id="gradePctDisplay">100%</div>
+            <div style="color:var(--text2);margin-top:0.5rem;font-size:0.9rem;" id="gradeMsg"></div>
+          </div>
+        </div>
+
+        <div class="score-display">
+          <div class="score-card">
+            <div class="score-num" id="final-correct">0</div>
+            <div class="score-lbl">Correct</div>
+          </div>
+          <div class="score-card">
+            <div class="score-num">10</div>
+            <div class="score-lbl">Total</div>
+          </div>
+          <div class="score-card">
+            <div class="score-num" id="final-pct">0%</div>
+            <div class="score-lbl">Score</div>
+          </div>
+          <div class="score-card">
+            <div class="score-num" id="total-points">0</div>
+            <div class="score-lbl">XP Earned</div>
+          </div>
+        </div>
+
+        <div id="exam-review" style="margin-top:1.5rem;"></div>
+
+        <div style="text-align:center;margin-top:2rem;">
+          <button class="btn btn-primary" style="font-size:1rem;" onclick="restartExam()">Retake Exam 🔄</button>
+          <button class="btn btn-secondary" style="font-size:1rem;margin-left:10px;" onclick="goTo(0)">Back to Start 🏠</button>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn btn-secondary" onclick="goTo(7)">← Special Methods</button>
+        <div></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+// ============ STATE ============
+const state = {
+  currentSection: 0,
+  totalSections: 9,
+  score: 0,
+  quizAttempts: {},
+  quizPassed: {},
+  moduleComplete: {},
+  examAnswers: {},
+  examCodeAnswers: {},
+  examSubmitted: false
+};
+
+// ============ QUIZ DATA ============
+const hints = {
+  'q1a': 'In Python, use the keyword <code>class</code> followed by the name in PascalCase and a colon. No parentheses needed for a basic class.',
+  'q1b': 'To create an object (instantiate), write the class name followed by parentheses: <code>ClassName()</code>. Python does NOT use the <code>new</code> keyword like Java.',
+  'q1c': 'Think of a class like a cookie cutter and an object like a cookie. The cutter defines the shape (blueprint), each cookie is a separate instance.',
+  'q2a': 'Every method inside a class needs to receive a reference to the object itself. This reference is always the FIRST parameter, and by convention is always named <code>self</code>.',
+  'q2b': 'When you write <code>buddy.color = "blue"</code>, you are creating an INSTANCE attribute on buddy alone. The class attribute remains "red". Other objects that have not set their own instance attribute still see the class attribute.',
+  'q2c': 'A method inside a class is defined with <code>def</code> (same as a function), but it must include <code>self</code> as the first parameter.',
+  'q3a': '<code>__init__</code> is called a constructor. It runs automatically the moment Python creates a new object. It\'s perfect for setting up initial values.',
+  'q3b': '<code>self</code> refers to the specific object being created. Writing <code>self.age = age</code> attaches the <code>age</code> value to that object permanently — it becomes an instance attribute.',
+  'q4a': 'Python uses parentheses after the class name to declare inheritance: <code>class Child(Parent):</code>. Java uses <code>extends</code>, but Python uses parentheses.',
+  'q4b': '<code>super()</code> gives you access to the parent class. <code>super().__init__(...)</code> calls the parent\'s constructor so that the inherited attributes get set up correctly.',
+  'q5a': 'Python uses naming conventions. Single underscore <code>_x</code> = protected (warning to others). Double underscore <code>__x</code> = private (name-mangled by Python). No keyword like <code>private</code> exists in Python.',
+  'q5b': 'Getters and setters let you control access to private data. The setter can validate data before accepting it (e.g. reject negative balances), which direct attribute access cannot do.',
+  'q5c': 'When you name an attribute <code>__secret</code>, Python internally renames it to <code>_ClassName__secret</code> (name mangling). Trying to access <code>obj.__secret</code> raises an AttributeError.',
+  'q6a': 'Polymorphism = "many forms". Different objects respond to the same method call in their own way. One function/loop can work on many types of objects.',
+  'q6b': 'In the loop, each iteration gives you a different type of animal object. Each calls its OWN <code>speak()</code> method — that\'s the polymorphism!',
+  'q6c': 'Duck typing is Python\'s approach: "if it has the method I need, I can use it." No formal inheritance relationship is required. Named after the saying "if it walks like a duck and quacks like a duck, it is a duck."',
+  'q7a': 'When you call <code>print(obj)</code> or <code>str(obj)</code>, Python looks for <code>__str__</code> on the object. If found, it returns that string. Think: <code>__str__</code> = "how humans see this object".',
+  'q7b': 'The expression <code>obj1 + obj2</code> is syntactic sugar for <code>obj1.__add__(obj2)</code>. Python rewrites the + operation as a method call on the left operand.'
+};
+
+const explanations = {
+  'q1a': '✦ <strong>Answer: C</strong> — In Python, classes are defined using the <code>class</code> keyword, followed by the class name (PascalCase by convention), and a colon. Option A uses <code>define</code> (not a Python keyword). Option B assigns a class as if it were a value. Option D uses <code>object</code> incorrectly.',
+  'q1b': '✦ <strong>Answer: B</strong> — <code>alice = Person()</code> is correct. In Python, you call the class like a function to create an object. No <code>new</code> keyword! Python (unlike Java/C++) handles object creation automatically.',
+  'q1c': '✦ <strong>Answer: C</strong> — A class is the blueprint/template (e.g., the concept of a Person). An object is a specific instance created from that class (e.g., alice is a specific Person). They are NOT the same thing.',
+  'q2a': '✦ <strong>Answer: B</strong> — Every instance method needs <code>self</code> as its first parameter. This is how Python passes the calling object to the method. Forgetting it causes <code>TypeError</code>. <code>this</code> is Java\'s equivalent but NOT used in Python.',
+  'q2b': '✦ <strong>Answer: B</strong> — When you set <code>buddy.color = "blue"</code>, you create an instance attribute only on buddy. The class attribute <code>color = "red"</code> is unchanged. <code>other</code> has no instance attribute, so it falls back to the class attribute: "red".',
+  'q2c': '✦ <strong>Answer: B</strong> — Methods are defined with <code>def</code> inside a class, and must include <code>self</code> as the first parameter. <code>function</code> and <code>method</code> are not Python keywords.',
+  'q3a': '✦ <strong>Answer: C</strong> — <code>__init__</code> is the constructor. Python calls it automatically right after creating a new object. It\'s where you set initial values for instance attributes. It does NOT delete objects (<code>__del__</code> does that) or import anything.',
+  'q3b': '✦ <strong>Answer: A</strong> — <code>self.age = age</code> stores the passed-in <code>age</code> parameter as an attribute on the object. It persists after __init__ finishes. This is how instance attributes work — they live on <code>self</code>.',
+  'q4a': '✦ <strong>Answer: B</strong> — Python inheritance syntax: <code>class Child(Parent):</code>. You put the parent class name in parentheses. Java uses <code>extends</code>, Python uses parentheses.',
+  'q4b': '✦ <strong>Answer: B</strong> — <code>super().__init__(...)</code> calls the parent class\'s <code>__init__</code> method. This ensures the parent\'s attributes (like name, age) are properly set up on the child object.',
+  'q5a': '✦ <strong>Answer: B</strong> — Two leading underscores (<code>__name</code>) trigger Python\'s name mangling, making the attribute harder to access directly from outside (raises AttributeError). Single underscore is just convention. Python has no <code>private</code> keyword.',
+  'q5b': '✦ <strong>Answer: C</strong> — Getters and setters let you control how data is accessed and modified. Setters can validate input (reject invalid values), log changes, or trigger side effects. This is the key benefit over direct attribute access.',
+  'q5c': '✦ <strong>Answer: C</strong> — Python\'s name mangling renames <code>__secret</code> to <code>_ClassName__secret</code>. Accessing <code>obj.__secret</code> directly raises AttributeError — the attribute literally doesn\'t exist under that name.',
+  'q6a': '✦ <strong>Answer: B</strong> — Polymorphism lets different object types respond to the same interface in their own way. A loop can call <code>.speak()</code> on a Dog, Cat, and Duck — each responds differently, but the calling code doesn\'t need to know the type.',
+  'q6b': '✦ <strong>Answer: C</strong> — Polymorphism in action: Dog calls Dog\'s speak(), Cat calls Cat\'s speak(), Duck calls Duck\'s speak(). The loop code is the same — the behaviour changes based on the actual object type.',
+  'q6c': '✦ <strong>Answer: C</strong> — Duck typing means Python doesn\'t check the type — it checks if the method exists. A Robot doesn\'t extend Animal, but if it has a speak() method, you can use it with any code that calls speak().',
+  'q7a': '✦ <strong>Answer: C</strong> — <code>__str__</code> is called by <code>print()</code> and <code>str()</code>. It should return a human-readable string. <code>__repr__</code> is for developers (used in the REPL). <code>__print__</code> and <code>__display__</code> don\'t exist.',
+  'q7b': '✦ <strong>Answer: B</strong> — Python translates <code>book1 + book2</code> into <code>book1.__add__(book2)</code>. Your custom <code>__add__</code> method runs, letting you define what "+" means for your objects.'
+};
+
+// ============ NAVIGATION ============
+function goTo(idx) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('section' + idx).classList.add('active');
+
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('nav' + idx).classList.add('active');
+
+  state.currentSection = idx;
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateProgress() {
+  const completed = Object.keys(state.moduleComplete).length;
+  const pct = Math.round((completed / 8) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `Module ${state.currentSection} / 8`;
+  document.getElementById('progressPct').textContent = pct + '%';
+  document.getElementById('scoreBadge').textContent = '⭐ Score: ' + state.score;
+}
+
+// ============ MCQ QUIZ ENGINE ============
+function checkMCQ(qid, btn, isCorrect, shortId) {
+  const attemptsKey = qid + '_attempts';
+  if (!state.quizAttempts[attemptsKey]) state.quizAttempts[attemptsKey] = 0;
+  if (state.quizPassed[qid]) return;
+
+  state.quizAttempts[attemptsKey]++;
+  const attempt = state.quizAttempts[attemptsKey];
+
+  // Update attempt dots
+  const dotEl = document.getElementById(qid + '-d' + attempt);
+  if (dotEl) {
+    dotEl.classList.add(isCorrect ? 'success' : 'used');
+  }
+
+  const opts = document.getElementById(qid + '-opts');
+  const fb = document.getElementById('fb-' + qid);
+
+  btn.classList.add(isCorrect ? 'correct' : 'wrong');
+
+  if (isCorrect) {
+    // Disable all options
+    opts.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+    state.quizPassed[qid] = true;
+
+    const points = attempt === 1 ? 10 : attempt === 2 ? 6 : 3;
+    state.score += points;
+    updateProgress();
+
+    fb.className = 'feedback-box correct-fb show';
+    fb.innerHTML = `<div class="feedback-heading">✅ Correct! +${points} XP</div>
+      <div class="feedback-text">${explanations[qid] || 'Great work! That is correct.'}</div>`;
+
+    // Hide hint button
+    const hintBtn = document.getElementById('hint-' + qid);
+    if (hintBtn) hintBtn.style.display = 'none';
+
+    // Show next question or complete
+    setTimeout(() => unlockNext(shortId), 800);
+  } else {
+    fb.className = 'feedback-box wrong-fb show';
+
+    if (attempt >= 3) {
+      opts.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+      state.quizPassed[qid] = true;
+      fb.innerHTML = `<div class="feedback-heading">❌ Answer Revealed</div>
+        <div class="feedback-text">${explanations[qid] || 'See the correct answer highlighted below.'}</div>`;
+      // Highlight correct
+      opts.querySelectorAll('.option-btn').forEach(b => {
+        if (b.onclick && b.onclick.toString().includes('true')) b.classList.add('correct');
+      });
+      setTimeout(() => unlockNext(shortId), 1200);
+    } else {
+      const remaining = 3 - attempt;
+      fb.innerHTML = `<div class="feedback-heading">❌ Not quite — ${remaining} attempt${remaining!==1?'s':''} left</div>
+        <div class="feedback-text">${getWrongFeedback(qid, attempt)}</div>`;
+      // Show hint button after first wrong
+      const hintBtn = document.getElementById('hint-' + qid);
+      if (hintBtn) hintBtn.style.display = 'inline-flex';
+    }
+  }
+}
+
+function getWrongFeedback(qid, attempt) {
+  if (attempt === 1) return 'Good try! Think again carefully. Use the hint if you need help.';
+  if (attempt === 2) {
+    return (hints[qid] || 'Review the lesson above carefully before your last attempt!');
+  }
+  return 'Last attempt! Re-read the lesson and use the hint.';
+}
+
+function showHint(qid) {
+  const fb = document.getElementById('fb-' + qid);
+  const extra = document.createElement('div');
+  extra.className = 'feedback-box hint-fb show';
+  extra.style.marginTop = '0.5rem';
+  extra.innerHTML = `<div class="feedback-heading">💡 Hint</div><div class="feedback-text">${hints[qid] || 'Re-read the lesson section above carefully.'}</div>`;
+  const hintBtn = document.getElementById('hint-' + qid);
+  if (hintBtn) hintBtn.parentNode.insertBefore(extra, hintBtn.nextSibling);
+  hintBtn.style.display = 'none';
+}
+
+// Quiz unlock sequences per module
+const quizFlow = {
+  '1a': () => { document.getElementById('quiz1b').style.display='block'; document.getElementById('quiz1b').scrollIntoView({behavior:'smooth',block:'nearest'}); },
+  '1b': () => { document.getElementById('quiz1c').style.display='block'; document.getElementById('quiz1c').scrollIntoView({behavior:'smooth',block:'nearest'}); },
+  '1c': () => { completeModule(1); },
+  '2a': () => { document.getElementById('quiz2b').style.display='block'; },
+  '2b': () => { document.getElementById('quiz2c').style.display='block'; },
+  '2c': () => { completeModule(2); },
+  '3a': () => { document.getElementById('quiz3b').style.display='block'; },
+  '3b': () => { document.getElementById('quiz3c').style.display='block'; },
+  '3c': () => { completeModule(3); },
+  '4a': () => { document.getElementById('quiz4b').style.display='block'; },
+  '4b': () => { document.getElementById('quiz4c').style.display='block'; },
+  '4c': () => { completeModule(4); },
+  '5a': () => { document.getElementById('quiz5b').style.display='block'; },
+  '5b': () => { document.getElementById('quiz5c').style.display='block'; },
+  '5c': () => { completeModule(5); },
+  '6a': () => { document.getElementById('quiz6b').style.display='block'; },
+  '6b': () => { document.getElementById('quiz6c').style.display='block'; },
+  '6c': () => { completeModule(6); },
+  '7a': () => { document.getElementById('quiz7b').style.display='block'; },
+  '7b': () => { document.getElementById('quiz7c').style.display='block'; },
+  '7c': () => { completeModule(7); }
+};
+
+function unlockNext(shortId) {
+  if (quizFlow[shortId]) quizFlow[shortId]();
+}
+
+function completeModule(num) {
+  state.moduleComplete[num] = true;
+  const completeEl = document.getElementById('q' + num + '-complete');
+  if (completeEl) completeEl.style.display = 'block';
+  const navEl = document.getElementById('nav' + num);
+  if (navEl) navEl.classList.add('completed');
+  updateProgress();
+  // Unlock next nav
+  const nextNav = document.getElementById('nav' + (num + 1));
+  if (nextNav) nextNav.style.opacity = '1';
+}
+
+// ============ CODE QUIZ CHECKS ============
+function checkCode3c() {
+  const code = document.getElementById('code-q3c').value.toLowerCase().replace(/\s+/g, '');
+  const fb = document.getElementById('fb-q3c');
+  const hasTitle = code.includes('self.title=title');
+  const hasAuthor = code.includes('self.author=author');
+  if (hasTitle && hasAuthor) {
+    state.score += 10; updateProgress();
+    state.quizPassed['q3c'] = true;
+    fb.className = 'feedback-box correct-fb show';
+    fb.innerHTML = '<div class="feedback-heading">✅ Perfect! +10 XP</div><div class="feedback-text">Both <code>self.title = title</code> and <code>self.author = author</code> correctly save the parameters as instance attributes.</div>';
+    setTimeout(() => unlockNext('3c'), 600);
+  } else {
+    fb.className = 'feedback-box wrong-fb show';
+    const missing = [];
+    if (!hasTitle) missing.push('<code>self.title = title</code>');
+    if (!hasAuthor) missing.push('<code>self.author = author</code>');
+    fb.innerHTML = `<div class="feedback-heading">❌ Not quite</div><div class="feedback-text">Missing: ${missing.join(' and ')}. Remember to use <code>self.</code> to attach the value to the object.</div>`;
+  }
+}
+
+function checkCode4c() {
+  const code = document.getElementById('code-q4c').value.toLowerCase().replace(/\s+/g, '');
+  const fb = document.getElementById('fb-q4c');
+  const hasInherit = code.includes('classcat(animal)') || code.includes('class cat(animal)');
+  const hasMeow = code.includes('defmeow') && code.includes('meow');
+  const hasPrint = code.includes('print("meow!")') || code.includes("print('meow!')");
+  if (hasInherit && hasMeow && (hasPrint || code.includes('meow!'))) {
+    state.score += 10; updateProgress();
+    state.quizPassed['q4c'] = true;
+    fb.className = 'feedback-box correct-fb show';
+    fb.innerHTML = '<div class="feedback-heading">✅ Excellent! +10 XP</div><div class="feedback-text">Perfect inheritance syntax! Cat(Animal) inherits from Animal, and meow() is a new method defined in the child class.</div>';
+    setTimeout(() => unlockNext('4c'), 600);
+  } else {
+    fb.className = 'feedback-box wrong-fb show';
+    let msg = '';
+    if (!hasInherit) msg += 'Make sure to write <code>class Cat(Animal):</code>. ';
+    if (!hasMeow) msg += 'Define a <code>meow(self)</code> method. ';
+    if (!hasPrint) msg += 'Add <code>print("Meow!")</code> inside meow(). ';
+    fb.innerHTML = `<div class="feedback-heading">❌ Not quite</div><div class="feedback-text">${msg}</div>`;
+  }
+}
+
+function checkCode7c() {
+  const code = document.getElementById('code-q7c').value.toLowerCase().replace(/\s+/g, '');
+  const fb = document.getElementById('fb-q7c');
+  const hasStr = code.includes('def__str__') || code.includes('def __str__');
+  const hasReturn = code.includes('return');
+  const hasSelfName = code.includes('self.name');
+  const hasSelfAge = code.includes('self.age');
+  const hasStudent = code.includes('student:');
+  if (hasStr && hasReturn && hasSelfName && hasSelfAge) {
+    state.score += 10; updateProgress();
+    state.quizPassed['q7c'] = true;
+    fb.className = 'feedback-box correct-fb show';
+    fb.innerHTML = '<div class="feedback-heading">✅ Brilliant! +10 XP</div><div class="feedback-text">Your __str__ correctly uses an f-string with self.name and self.age to produce the expected output!</div>';
+    setTimeout(() => unlockNext('7c'), 600);
+  } else {
+    fb.className = 'feedback-box wrong-fb show';
+    let msg = '';
+    if (!hasStr) msg += 'Define the method as <code>def __str__(self):</code>. ';
+    if (!hasReturn) msg += 'Include a <code>return</code> statement with an f-string. ';
+    if (!hasSelfName) msg += 'Use <code>self.name</code> in your f-string. ';
+    if (!hasSelfAge) msg += 'Use <code>self.age</code> in your f-string. ';
+    fb.innerHTML = `<div class="feedback-heading">❌ Not quite</div><div class="feedback-text">${msg}</div>`;
+  }
+}
+
+// ============ FINAL EXAM ============
+const examAnswers = {};
+const examCodeScores = { 8: false, 9: false };
+
+function checkExam(qnum, btn, isCorrect) {
+  if (examAnswers[qnum] !== undefined) return;
+  examAnswers[qnum] = isCorrect;
+
+  const opts = document.getElementById('eq' + qnum + '-opts');
+  opts.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+  btn.classList.add(isCorrect ? 'correct' : 'wrong');
+  if (!isCorrect) {
+    opts.querySelectorAll('.option-btn').forEach(b => {
+      if (b.onclick && b.onclick.toString().includes('true')) b.classList.add('correct');
+    });
+  }
+
+  let answered = Object.keys(examAnswers).length;
+  document.getElementById('exam-answered').textContent = answered;
+  document.getElementById('exam-correct-count').textContent = Object.values(examAnswers).filter(Boolean).length;
+}
+
+function checkExamCode8() {
+  const code = document.getElementById('exam-code-8').value.toLowerCase().replace(/\s+/g, '');
+  const fb = document.getElementById('fb-exam8');
+  const hasInit = code.includes('def__init__') || code.includes('def __init__');
+  const hasWidth = code.includes('self.width=width');
+  const hasHeight = code.includes('self.height=height');
+  const hasArea = (code.includes('defarea') || code.includes('def area')) && (code.includes('self.width*self.height') || code.includes('self.width * self.height') || code.includes('returnself.width*self.height'));
+  const hasStr = code.includes('def__str__') || code.includes('def __str__');
+
+  if (hasInit && hasWidth && hasHeight && hasArea && hasStr) {
+    examCodeScores[8] = true;
+    fb.className = 'feedback-box correct-fb show';
+    fb.innerHTML = '<div class="feedback-heading">✅ Perfect Rectangle class!</div><div class="feedback-text">You correctly defined __init__, area(), and __str__. Well done!</div>';
+  } else {
+    fb.className = 'feedback-box wrong-fb show';
+    let msg = [];
+    if (!hasInit) msg.push('Add <code>def __init__(self, width, height)</code>');
+    if (!hasWidth || !hasHeight) msg.push('Store <code>self.width = width</code> and <code>self.height = height</code>');
+    if (!hasArea) msg.push('Add <code>def area(self): return self.width * self.height</code>');
+    if (!hasStr) msg.push('Add <code>def __str__(self): return f"Rectangle: {self.width}x{self.height}"</code>');
+    fb.innerHTML = `<div class="feedback-heading">❌ Incomplete</div><div class="feedback-text">${msg.join('<br>')}</div>`;
+  }
+}
+
+function checkExamCode9() {
+  const code = document.getElementById('exam-code-9').value.toLowerCase().replace(/\s+/g, '');
+  const fb = document.getElementById('fb-exam9');
+  const hasInherit = code.includes('classgoldmember(member)') || code.includes('class goldmember(member)');
+  const hasDiscount = code.includes('self.discount=0.5') || code.includes('discount=0.5');
+  const hasGetPrice = code.includes('defget_price') || code.includes('def get_price');
+  const hasCalc = code.includes('price*(1-self.discount)') || code.includes('price * (1 - self.discount)') || code.includes('price*(1-0.5)');
+
+  if (hasInherit && hasDiscount && hasGetPrice && hasCalc) {
+    examCodeScores[9] = true;
+    fb.className = 'feedback-box correct-fb show';
+    fb.innerHTML = '<div class="feedback-heading">✅ Excellent GoldMember class!</div><div class="feedback-text">Perfect inheritance, discount attribute, and get_price method!</div>';
+  } else {
+    fb.className = 'feedback-box wrong-fb show';
+    let msg = [];
+    if (!hasInherit) msg.push('Write <code>class GoldMember(Member):</code>');
+    if (!hasDiscount) msg.push('Set <code>self.discount = 0.5</code> (in __init__ or as class attribute)');
+    if (!hasGetPrice) msg.push('Define <code>def get_price(self, price)</code>');
+    if (!hasCalc) msg.push('Return <code>price * (1 - self.discount)</code>');
+    fb.innerHTML = `<div class="feedback-heading">❌ Incomplete</div><div class="feedback-text">${msg.join('<br>')}</div>`;
+  }
+}
+
+function submitExam() {
+  state.examSubmitted = true;
+  const mcqCorrect = Object.values(examAnswers).filter(Boolean).length;
+  const codeCorrect = (examCodeScores[8] ? 1 : 0) + (examCodeScores[9] ? 1 : 0);
+  const total = mcqCorrect + codeCorrect;
+  const pct = Math.round((total / 10) * 100);
+
+  let grade, msg;
+  if (pct >= 90) { grade = 'A'; msg = '🎉 Outstanding! You\'re fully exam-ready. Excellent mastery of Python OOP!'; }
+  else if (pct >= 80) { grade = 'B'; msg = '👍 Great work! Solid understanding. Review any missed sections to reach A.'; }
+  else if (pct >= 70) { grade = 'C'; msg = '📚 Good effort! Go back to the modules you struggled with and retry.'; }
+  else if (pct >= 60) { grade = 'D'; msg = '💪 Keep going! Revisit the lessons and retake the exam. You can do this!'; }
+  else { grade = 'F'; msg = '🔄 Don\'t give up! Work through each module again — the quiz hints will guide you.'; }
+
+  document.getElementById('gradeLetterDisplay').textContent = grade;
+  document.getElementById('gradePctDisplay').textContent = pct + '%';
+  document.getElementById('gradeMsg').textContent = msg;
+  document.getElementById('final-correct').textContent = total;
+  document.getElementById('final-pct').textContent = pct + '%';
+  document.getElementById('total-points').textContent = state.score;
+
+  // Review
+  const reviewEl = document.getElementById('exam-review');
+  const reviewItems = [
+    {n:1,topic:'Classes & Objects',right:examAnswers[1]},
+    {n:2,topic:'Class Attributes',right:examAnswers[2]},
+    {n:3,topic:'Constructor/self',right:examAnswers[3]},
+    {n:4,topic:'Inheritance',right:examAnswers[4]},
+    {n:5,topic:'Encapsulation',right:examAnswers[5]},
+    {n:6,topic:'Polymorphism',right:examAnswers[6]},
+    {n:7,topic:'Special Methods',right:examAnswers[7]},
+    {n:8,topic:'Code: Rectangle',right:examCodeScores[8]},
+    {n:9,topic:'Code: GoldMember',right:examCodeScores[9]},
+    {n:10,topic:'4 Pillars of OOP',right:examAnswers[10]},
+  ];
+
+  reviewEl.innerHTML = '<h3 style="font-family:Syne,sans-serif;font-weight:700;color:var(--text);margin-bottom:0.75rem;">Question Review</h3>' +
+    reviewItems.map(item => `
+      <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);">
+        <span style="color:${item.right===true?'var(--green)':item.right===false?'var(--red)':'var(--text3)'}">
+          ${item.right===true?'✅':item.right===false?'❌':'⬜'}
+        </span>
+        <span style="font-size:0.85rem;color:var(--text2);">Q${item.n}: ${item.topic}</span>
+      </div>
+    `).join('');
+
+  document.getElementById('examQuestions').style.display = 'none';
+  document.querySelector('[onclick="submitExam()"]').style.display = 'none';
+  document.getElementById('examResults').style.display = 'block';
+  document.getElementById('examResults').scrollIntoView({ behavior: 'smooth' });
+
+  if (pct >= 80) launchConfetti();
+
+  state.score += total * 5;
+  updateProgress();
+}
+
+function restartExam() {
+  Object.keys(examAnswers).forEach(k => delete examAnswers[k]);
+  examCodeScores[8] = false; examCodeScores[9] = false;
+  state.examSubmitted = false;
+
+  document.getElementById('examQuestions').style.display = 'block';
+  document.querySelector('.btn-success[onclick="submitExam()"]').style.display = 'inline-flex';
+  document.getElementById('examResults').style.display = 'none';
+
+  // Reset all exam options
+  document.querySelectorAll('#examQuestions .option-btn').forEach(b => {
+    b.classList.remove('correct','wrong'); b.disabled = false;
+  });
+  document.querySelectorAll('#examQuestions .feedback-box').forEach(f => f.className = 'feedback-box');
+  document.getElementById('exam-code-8').value = '';
+  document.getElementById('exam-code-9').value = '';
+  document.getElementById('exam-answered').textContent = '0';
+  document.getElementById('exam-correct-count').textContent = '0';
+}
+
+// ============ CONFETTI ============
+function launchConfetti() {
+  const colors = ['#63b3ed','#76e4f7','#9f7aea','#f6c90e','#68d391','#fc8181'];
+  for (let i = 0; i < 60; i++) {
+    setTimeout(() => {
+      const c = document.createElement('div');
+      c.className = 'confetti-piece';
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.background = colors[Math.floor(Math.random() * colors.length)];
+      c.style.animationDuration = (2 + Math.random() * 2) + 's';
+      c.style.animationDelay = Math.random() * 1 + 's';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 4000);
+    }, i * 30);
+  }
+}
+
+// ============ INIT ============
+updateProgress();
+</script>
+</body>
+</html>
